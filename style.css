@@ -1667,14 +1667,18 @@ h4,
 @media (max-width: 992px) {
     .hero {
         flex-direction: column;
-        padding-top: 120px;
+        padding-top: 100px;
+        padding-bottom: 40px;
         text-align: center;
-        gap: 4rem;
+        min-height: auto;
+        gap: 2rem;
     }
 
     .hero-content {
-        padding-right: 0;
+        grid-template-columns: 1fr; /* Stack text and image vertically */
+        padding: 0 20px;
         max-width: 100%;
+        gap: 3rem;
     }
 
     .hero-text .greeting, 
@@ -1687,8 +1691,9 @@ h4,
     }
 
     .hero-image {
-        max-width: 450px;
+        max-width: 500px;
         width: 100%;
+        margin: 0 auto;
     }
 }
 
