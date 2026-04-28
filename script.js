@@ -1,4 +1,25 @@
 document.addEventListener('DOMContentLoaded', () => {
+
+    // --- Decoration Elements ---
+    const mouseFollower = document.querySelector('.mouse-follower');
+    const scrollProgress = document.querySelector('.scroll-progress');
+
+    // Cursor Follower Logic
+    document.addEventListener('mousemove', (e) => {
+        if (mouseFollower) {
+            mouseFollower.style.left = e.clientX + 'px';
+            mouseFollower.style.top = e.clientY + 'px';
+        }
+    });
+
+    // Scroll Progress Logic
+    window.addEventListener('scroll', () => {
+        if (scrollProgress) {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            scrollProgress.style.width = scrolled + '%';
+        }
+    });
     
     // --- Navbar Scroll Effect ---
     const navbar = document.querySelector('.navbar');
