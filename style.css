@@ -285,6 +285,17 @@ h1, h2, h3, h4, .logo {
     -webkit-text-fill-color: transparent;
 }
 
+.name-link {
+    text-decoration: none;
+    color: inherit;
+    -webkit-text-fill-color: inherit;
+    transition: var(--transition);
+}
+
+.name-link:hover {
+    filter: drop-shadow(0 0 10px var(--neon-blue-glow));
+}
+
 .title {
     font-size: 2rem;
     color: var(--text-secondary);
