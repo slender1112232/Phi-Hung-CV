@@ -20,7 +20,7 @@
     --border-hover: rgba(59, 130, 246, 0.5);
     
     --font-main: 'Inter', sans-serif;
-    --font-heading: 'Outfit', sans-serif;
+    --font-heading: 'Be Vietnam Pro', sans-serif;
     
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -211,6 +211,12 @@ h1, h2, h3, h4, .logo {
     text-decoration: none;
     font-size: 1.5rem;
     font-weight: 800;
+    transition: var(--transition);
+}
+
+.logo:hover {
+    color: #fff;
+    text-shadow: 0 0 15px var(--neon-blue-glow);
 }
 
 .logo span {
@@ -280,20 +286,24 @@ h1, h2, h3, h4, .logo {
     font-size: 4.5rem;
     line-height: 1.1;
     margin-bottom: 1rem;
-    background: linear-gradient(to right, #fff, #94a3b8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
 }
 
 .name-link {
     text-decoration: none;
-    color: inherit;
-    -webkit-text-fill-color: inherit;
+    color: #fff;
+    background: linear-gradient(to right, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     transition: var(--transition);
+    display: inline-block;
 }
 
 .name-link:hover {
-    filter: drop-shadow(0 0 10px var(--neon-blue-glow));
+    background: linear-gradient(to right, var(--neon-blue), #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px var(--neon-blue-glow));
+    transform: translateY(-2px);
 }
 
 .title {
