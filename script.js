@@ -324,21 +324,31 @@ document.addEventListener('DOMContentLoaded', () => {
     function initHeroVideoGallery() {
         if (!v1 || !v2) return;
 
-        // Fisher-Yates Shuffle for professional randomization
-        for (let i = heroVideos.length - 1; i > 0; i--) {
+        // 1. Ensure the specific video is always first
+        const priorityVideo = 'cf4abeca-f4a1-4ef3-a014-8c8961cdb722_hd.mp4';
+        const otherVideos = heroVideos.filter(v => v !== priorityVideo);
+        
+        // 2. Shuffle only the other videos
+        for (let i = otherVideos.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
-            [heroVideos[i], heroVideos[j]] = [heroVideos[j], heroVideos[i]];
+            [otherVideos[i], otherVideos[j]] = [otherVideos[j], otherVideos[i]];
         }
 
-        // Initial setup with the first (now random) video
+        // 3. Reconstruct the list with the priority video at the start
+        const finalPlaylist = [priorityVideo, ...otherVideos];
+        
+        // Update the global heroVideos array with the new sequence
+        heroVideos.length = 0;
+        heroVideos.push(...finalPlaylist);
+
+        // Initial setup with the priority video
         activeVideo.src = `assets/videoAI/${heroVideos[currentVideoIdx]}`;
         activeVideo.load();
         activeVideo.play().catch(() => {
-            // Handle browsers that block autoplay
             document.addEventListener('click', () => activeVideo.play(), { once: true });
         });
 
-        // Prepare the next video in the shuffled sequence
+        // Prepare the next video
         const nextIdx = (currentVideoIdx + 1) % heroVideos.length;
         inactiveVideo.src = `assets/videoAI/${heroVideos[nextIdx]}`;
         inactiveVideo.load();
