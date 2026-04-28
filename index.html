@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body id="top">
     <!-- Background Elements -->
     <div class="bg-glow"></div>
 
@@ -44,7 +44,7 @@
             <div class="hero-content">
                 <div class="hero-text animate-fade-in">
                     <p class="greeting">Hi, I'm</p>
-                    <h1 class="name">Tạ Hoàng Phi Hùng</h1>
+                    <h1 class="name"><a href="#top" class="name-link">Tạ Hoàng Phi Hùng</a></h1>
                     <h2 class="title">AI Application <span class="text-neon">Integrator</span></h2>
                     <p class="tagline">Tập trung vào giải pháp thực tế: Kết hợp API AI, nền tảng triển khai hiện đại và
                         kiến thức lập trình nền tảng để giải quyết vấn đề.</p>
@@ -193,120 +193,85 @@
         <section id="projects" class="projects">
             <div class="section-container hidden">
                 <h2 class="section-title">Featured <span class="text-neon">Projects</span></h2>
-                <div class="projects-grid">
 
-                    <div class="project-card glass-panel group">
-                        <div class="project-content">
-                            <div class="project-header">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <path d="M9 18V5l12-2v13"></path>
-                                    <circle cx="6" cy="18" r="3"></circle>
-                                    <circle cx="18" cy="16" r="3"></circle>
-                                </svg>
-                                <h3>SOUNDSCAPE - Universal Music Platform</h3>
-                            </div>
-                            <p>Nền tảng nghe nhạc trực tuyến tối giản, hỗ trợ playlist cá nhân hóa và phát nhạc từ nhiều
-                                nguồn (URL/Playlist). Tích hợp logic xử lý âm thanh nền chuyên sâu.</p>
-                            <div class="tech-stack">
-                                <span>React</span>
-                                <span>Vercel</span>
-                                <span>Audio Integration</span>
-                                <span>v1.8.0</span>
-                            </div>
-                            <div class="project-links mt-4">
-                                <a href="https://soundscape-universal.vercel.app/" target="_blank"
-                                    class="text-neon mr-4">Live Demo →</a>
-                                <button class="demo-btn text-secondary hover-neon" data-video="r5yks2rJKiY">Watch Demo
-                                    🎬</button>
-                            </div>
+                <!-- Featured Showcase: SOUNDSCAPE -->
+                <div class="showcase-card glass-panel">
+                    <div class="showcase-video">
+                        <div class="video-embed">
+                            <iframe src="https://www.youtube.com/embed/r5yks2rJKiY" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
                         </div>
                     </div>
-
-                    <div class="project-card glass-panel group">
-                        <div class="project-content">
-                            <div class="project-header">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <polygon points="10 8 16 12 10 16 10 8"></polygon>
-                                </svg>
-                                <h3>Professional Game Modder</h3>
-                            </div>
-                            <p>Tác giả phát triển mod được xác minh trên Nexus Mods (đặc biệt cho Black Myth: Wukong),
-                                sở hữu lượng tải xuống ổn định.</p>
-                            <div class="tech-stack">
-                                <span>Game Modding</span>
-                                <span>Logic</span>
-                                <span>Black Myth: Wukong</span>
-                            </div>
-                            <div class="project-link mt-4">
-                                <a href="https://www.nexusmods.com/profile/slender111223/mods" target="_blank"
-                                    class="text-neon">View Mods →</a>
-                            </div>
+                    <div class="showcase-info">
+                        <div class="showcase-badge">🎵 Music Platform</div>
+                        <h3>SOUNDSCAPE</h3>
+                        <p class="showcase-subtitle">Universal Music Platform</p>
+                        <p class="showcase-desc">Nền tảng nghe nhạc trực tuyến tối giản, hỗ trợ playlist cá nhân hóa và phát nhạc từ nhiều nguồn (URL/Playlist). Tích hợp logic xử lý âm thanh nền chuyên sâu.</p>
+                        <div class="tech-stack">
+                            <span>React</span>
+                            <span>Vercel</span>
+                            <span>Audio API</span>
+                            <span>v1.8.0</span>
+                        </div>
+                        <div class="showcase-actions">
+                            <a href="https://soundscape-universal.vercel.app/" target="_blank" class="btn btn-primary btn-sm">Live Demo →</a>
                         </div>
                     </div>
-
-                    <div class="project-card glass-panel group">
-                        <div class="project-content">
-                            <div class="project-header">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <path d="M12 2v4"></path>
-                                    <path d="M12 18v4"></path>
-                                    <path d="M4.93 4.93l2.83 2.83"></path>
-                                    <path d="M16.24 16.24l2.83 2.83"></path>
-                                    <path d="M2 12h4"></path>
-                                    <path d="M18 12h4"></path>
-                                    <path d="M4.93 19.07l2.83-2.83"></path>
-                                    <path d="M16.24 7.76l2.83-2.83"></path>
-                                    <circle cx="12" cy="12" r="4"></circle>
-                                </svg>
-                                <h3>ERLC Auto-Rob Tool (UI Version)</h3>
-                            </div>
-                            <p>Phiên bản nâng cao với giao diện Windows hiện đại (.NET 9), tự động hóa các minigame
-                                (Lockpicking, ATM, Glass Cutting) và tích hợp hệ thống theo dõi Cooldown chuyên sâu.</p>
-                            <div class="tech-stack">
-                                <span>.NET 9</span>
-                                <span>C#</span>
-                                <span>Automation</span>
-                                <span>UI/UX</span>
-                            </div>
-                            <div class="project-links mt-4">
-                                <a href="https://github.com/slender1112232/ERLC-Auto-Rob-Tool-UI" target="_blank"
-                                    class="text-neon mr-4">GitHub Repo →</a>
-                                <button class="demo-btn text-secondary hover-neon" data-video="qnDTYmGVC1M">Watch Demo
-                                    🎬</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card glass-panel group">
-                        <div class="project-content">
-                            <div class="project-header">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round">
-                                    <polygon
-                                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                                    </polygon>
-                                </svg>
-                                <h3>Specialized Skills</h3>
-                            </div>
-                            <p>Phát triển AI Agents cơ bản, Game Modding (UE5), Quản trị CSDL thực tế và tổ chức thông
-                                tin qua Notion.</p>
-                            <div class="tech-stack">
-                                <span>AI Agents</span>
-                                <span>UE5</span>
-                                <span>Notion</span>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
+
+                <!-- Featured Showcase: ERLC Tool -->
+                <div class="showcase-card showcase-reverse glass-panel">
+                    <div class="showcase-video">
+                        <div class="video-embed">
+                            <iframe src="https://www.youtube.com/embed/qnDTYmGVC1M" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    <div class="showcase-info">
+                        <div class="showcase-badge">🤖 Automation Tool</div>
+                        <h3>ERLC Auto-Rob Tool</h3>
+                        <p class="showcase-subtitle">Fan-Made UI Version (.NET 9)</p>
+                        <p class="showcase-desc">Phiên bản nâng cao với giao diện Windows hiện đại, tự động hóa các minigame (Lockpicking, ATM, Glass Cutting) và tích hợp hệ thống theo dõi Cooldown chuyên sâu.</p>
+                        <div class="tech-stack">
+                            <span>.NET 9</span>
+                            <span>C#</span>
+                            <span>Automation</span>
+                            <span>UI/UX</span>
+                        </div>
+                        <div class="showcase-actions">
+                            <a href="https://github.com/slender1112232/ERLC-Auto-Rob-Tool-UI" target="_blank" class="btn btn-primary btn-sm">GitHub Repo →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Projects Grid -->
+                <h3 class="sub-section-title">Other <span class="text-neon">Work</span></h3>
+                <div class="projects-grid-sm">
+                    <div class="project-card-sm glass-panel">
+                        <div class="project-card-sm-header">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                            <h4>Game Modder — Nexus Mods</h4>
+                        </div>
+                        <p>Tác giả phát triển mod được xác minh cho Black Myth: Wukong, sở hữu lượng tải xuống ổn định.</p>
+                        <div class="tech-stack">
+                            <span>Game Modding</span>
+                            <span>Black Myth: Wukong</span>
+                        </div>
+                        <a href="https://www.nexusmods.com/profile/slender111223/mods" target="_blank" class="card-link text-neon">View Mods →</a>
+                    </div>
+
+                    <div class="project-card-sm glass-panel">
+                        <div class="project-card-sm-header">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <h4>Specialized Skills</h4>
+                        </div>
+                        <p>Phát triển AI Agents cơ bản, Game Modding (UE5), Quản trị CSDL thực tế và tổ chức thông tin qua Notion.</p>
+                        <div class="tech-stack">
+                            <span>AI Agents</span>
+                            <span>UE5</span>
+                            <span>Notion</span>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </section>
 
@@ -392,31 +357,42 @@
             </div>
         </section>
 
+        <!-- Contact / CTA Section -->
+        <section id="contact" class="contact">
+            <div class="section-container hidden">
+                <div class="contact-card glass-panel text-center">
+                    <h2 class="section-title">Ready to <span class="text-neon">Collaborate?</span></h2>
+                    <p class="contact-text">Tôi luôn sẵn sàng cho các dự án tích hợp AI, phát triển công cụ hoặc các thử nghiệm công nghệ mới. Hãy kết nối để cùng tạo nên sự khác biệt.</p>
+                    <div class="contact-links">
+                        <a href="https://www.facebook.com/thisisslenderman/" target="_blank" class="btn btn-primary">Facebook Messenger</a>
+                        <a href="mailto:contact@phi-hung.cv" class="btn btn-secondary">Send an Email</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="footer">
         <div class="footer-content">
-            <div class="social-links footer-socials">
-                <a href="https://github.com/slender1112232" target="_blank">GitHub</a>
-                <a href="https://www.nexusmods.com/profile/slender111223/mods" target="_blank">Nexus Mods</a>
-                <a href="https://www.facebook.com/thisisslenderman/" target="_blank">Facebook</a>
-                <a href="https://www.youtube.com/@nahthisisashin" target="_blank">YouTube</a>
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo">PHI<span>HUNG</span></a>
+                    <p>AI Application Integrator / Practical Developer</p>
+                </div>
+                <div class="footer-socials">
+                    <a href="https://github.com/slender1112232" target="_blank" title="GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                    <a href="https://www.nexusmods.com/profile/slender111223/mods" target="_blank" title="Nexus Mods"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M12 18V6"></path><path d="M6 12h12"></path></svg></a>
+                    <a href="https://www.facebook.com/thisisslenderman/" target="_blank" title="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                    <a href="https://www.youtube.com/@nahthisisashin" target="_blank" title="YouTube"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                </div>
             </div>
-            <p>&copy; 2026 Tạ Hoàng Phi Hùng. Built with <span class="text-neon">♥</span> and AI.</p>
+            <div class="footer-bottom">
+                <p>&copy; 2026 <a href="#top" class="name-link">Tạ Hoàng Phi Hùng</a>. All rights reserved.</p>
+                <p>Built with <span class="text-neon">♥</span> for Efficiency.</p>
+            </div>
         </div>
     </footer>
-
-    <!-- Video Modal -->
-    <div id="video-modal" class="modal">
-        <div class="modal-content glass-panel">
-            <span class="close-modal">&times;</span>
-            <div class="video-container">
-                <iframe id="video-iframe" src="" frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen></iframe>
-            </div>
-        </div>
-    </div>
 
     <script src="script.js"></script>
 </body>
