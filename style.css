@@ -411,7 +411,27 @@ h4,
     align-items: center;
     gap: 0.5rem;
     color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.hero-socials {
+    display: flex;
+    gap: 1.2rem;
     margin-bottom: 2.5rem;
+}
+
+.hero-socials a {
+    color: var(--text-secondary);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-socials a:hover {
+    color: var(--neon-blue);
+    transform: translateY(-3px);
+    filter: drop-shadow(0 0 8px var(--neon-blue-glow));
 }
 
 .cta-group {
@@ -1646,7 +1666,8 @@ h4,
     }
 
     .hero-text .greeting, 
-    .hero-text .location {
+    .hero-text .location,
+    .hero-text .hero-socials {
         justify-content: center;
     }
 
