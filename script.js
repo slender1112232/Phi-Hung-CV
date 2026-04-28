@@ -321,11 +321,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (contactItem) contactItem.classList.remove('active');
     });
 
-    // 3D Tilt Effect for Hero Image
+    // 3D Tilt Effect for Hero Image (Disabled on Touch)
     const heroImage = document.querySelector('.hero-image');
     const imageWrapper = document.querySelector('.hero-image .image-wrapper');
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
-    if (heroImage && imageWrapper) {
+    if (heroImage && imageWrapper && !isTouchDevice) {
         heroImage.addEventListener('mousemove', (e) => {
             const rect = heroImage.getBoundingClientRect();
             const x = e.clientX - rect.left;
