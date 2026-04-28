@@ -126,4 +126,34 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // --- Video Modal Logic ---
+    const modal = document.getElementById('video-modal');
+    const iframe = document.getElementById('video-iframe');
+    const closeBtn = document.querySelector('.close-modal');
+    const demoBtns = document.querySelectorAll('.demo-btn');
+
+    demoBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Prevent card click if any
+            const videoId = btn.getAttribute('data-video');
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent scroll
+        });
+    });
+
+    const closeModal = () => {
+        modal.style.display = 'none';
+        iframe.src = ''; // Stop video
+        document.body.style.overflow = ''; // Restore scroll
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+
 });

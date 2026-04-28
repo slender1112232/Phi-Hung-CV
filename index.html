@@ -151,7 +151,7 @@
                             </div>
                             <div class="project-links mt-4">
                                 <a href="https://soundscape-universal.vercel.app/" target="_blank" class="text-neon mr-4">Live Demo →</a>
-                                <a href="https://youtu.be/r5yks2rJKiY" target="_blank" class="text-secondary hover-neon">Watch Demo 🎬</a>
+                                <button class="demo-btn text-secondary hover-neon" data-video="r5yks2rJKiY">Watch Demo 🎬</button>
                             </div>
                         </div>
                     </div>
@@ -189,7 +189,7 @@
                             </div>
                             <div class="project-links mt-4">
                                 <a href="https://github.com/slender1112232/ERLC-Auto-Rob-Tool-UI" target="_blank" class="text-neon mr-4">GitHub Repo →</a>
-                                <a href="https://youtu.be/qnDTYmGVC1M" target="_blank" class="text-secondary hover-neon">Watch Demo 🎬</a>
+                                <button class="demo-btn text-secondary hover-neon" data-video="qnDTYmGVC1M">Watch Demo 🎬</button>
                             </div>
                         </div>
                     </div>
@@ -302,6 +302,16 @@
             <p>&copy; 2026 Tạ Hoàng Phi Hùng. Built with <span class="text-neon">♥</span> and AI.</p>
         </div>
     </footer>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <div class="video-container">
+                <iframe id="video-iframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
