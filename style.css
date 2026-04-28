@@ -1750,7 +1750,8 @@ h4,
 
     .skills-grid,
     .projects-grid-sm,
-    .mods-columns-container {
+    .mods-columns-container,
+    .creative-grid {
         grid-template-columns: 1fr;
     }
 
