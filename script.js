@@ -242,4 +242,140 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize all project videos
     document.querySelectorAll('.native-video-container').forEach(setupProjectVideo);
 
+    // --- Contact Reveal & Copy Logic ---
+    const contactItems = document.querySelectorAll('.contact-item');
+    
+    // Create toast element once
+    const toast = document.createElement('div');
+    toast.className = 'copy-toast';
+    toast.innerText = 'Copied to Clipboard! 🚀';
+    document.body.appendChild(toast);
+
+    function showToast() {
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    contactItems.forEach(item => {
+        const trigger = item.querySelector('.contact-trigger');
+        const copyBtn = item.querySelector('.copy-trigger');
+        const valueSpan = item.querySelector('.contact-value');
+        const value = item.getAttribute('data-value');
+
+        if (!trigger || !copyBtn || !valueSpan) return;
+
+        // Toggle Panel
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            // Close other panels
+            contactItems.forEach(other => {
+                if (other !== item) other.classList.remove('active');
+            });
+            item.classList.toggle('active');
+        });
+
+        // Copy Logic
+        const copyToClipboard = () => {
+            navigator.clipboard.writeText(value).then(() => {
+                showToast();
+                item.classList.remove('active');
+            });
+        };
+
+        copyBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            copyToClipboard();
+        });
+        
+        valueSpan.addEventListener('click', (e) => {
+            e.stopPropagation();
+            copyToClipboard();
+        });
+    });
+
+    // Close panels when clicking outside
+    document.addEventListener('click', () => {
+        contactItems.forEach(item => item.classList.remove('active'));
+    });
+
+    // --- Hero Video Gallery Logic ---
+    const heroVideos = [
+        '05829d7a-9f2f-4bdb-86e3-57e136991896_hd.mp4',
+        '1b138564-702e-4457-97fc-42d00525a76a_hd.mp4',
+        '3ea4523a-903e-49cb-ad79-ad8bfc003efc_hd.mp4',
+        '5f1d7136-8369-40a6-9c5d-c7bd481f8c74_hd.mp4',
+        '6dc8e19f-3f02-44bc-9eca-aca7bca1cf7d_1080_hd.mp4',
+        '83e943fc-e97e-440e-9f65-8dbc1372019a_1080_hd.mp4',
+        'b64edb9f-787d-45e9-bb72-ca53b0468bea.mp4',
+        'b798d88f-e9dd-45ea-b01c-29d31d94228d_hd.mp4',
+        'cf4abeca-f4a1-4ef3-a014-8c8961cdb722_hd.mp4',
+        'e66e8d2c-be50-44e7-ae44-6d885764374a_hd.mp4',
+        'e756e892-446a-4f46-84d4-33e97a1623cc_hd.mp4',
+        'fd30a1ff-ae66-4b36-a4c1-3707e610c152.mp4',
+        'fea46441-0dd3-4b86-9a5e-89a5e44f3ddb_1080_hd.mp4'
+    ];
+
+    let currentVideoIdx = 0;
+    const v1 = document.getElementById('hero-video-1');
+    const v2 = document.getElementById('hero-video-2');
+    let activeVideo = v1;
+    let inactiveVideo = v2;
+
+    function initHeroVideoGallery() {
+        if (!v1 || !v2) return;
+
+        // Fisher-Yates Shuffle for professional randomization
+        for (let i = heroVideos.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [heroVideos[i], heroVideos[j]] = [heroVideos[j], heroVideos[i]];
+        }
+
+        // Initial setup with the first (now random) video
+        activeVideo.src = `assets/videoAI/${heroVideos[currentVideoIdx]}`;
+        activeVideo.load();
+        activeVideo.play().catch(() => {
+            // Handle browsers that block autoplay
+            document.addEventListener('click', () => activeVideo.play(), { once: true });
+        });
+
+        // Prepare the next video in the shuffled sequence
+        const nextIdx = (currentVideoIdx + 1) % heroVideos.length;
+        inactiveVideo.src = `assets/videoAI/${heroVideos[nextIdx]}`;
+        inactiveVideo.load();
+
+        const handleVideoEnd = (e) => {
+            const video = e.target;
+            if (video !== activeVideo) return;
+            transitionVideo();
+        };
+
+        v1.addEventListener('ended', handleVideoEnd);
+        v2.addEventListener('ended', handleVideoEnd);
+    }
+
+    function transitionVideo() {
+        currentVideoIdx = (currentVideoIdx + 1) % heroVideos.length;
+
+        // Swap active/inactive
+        const oldActive = activeVideo;
+        const newActive = inactiveVideo;
+
+        newActive.classList.add('active');
+        oldActive.classList.remove('active');
+
+        newActive.play().catch(() => {});
+
+        activeVideo = newActive;
+        inactiveVideo = oldActive;
+
+        // Prepare the next video after a delay
+        setTimeout(() => {
+            const nextIdx = (currentVideoIdx + 1) % heroVideos.length;
+            inactiveVideo.src = `assets/videoAI/${heroVideos[nextIdx]}`;
+            inactiveVideo.load();
+        }, 2000);
+    }
+
+    initHeroVideoGallery();
+
 });

@@ -29,6 +29,7 @@
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#creative">Creative</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
             <div class="mobile-menu-btn">
                 <div class="bar"></div>
@@ -95,9 +96,10 @@
                     </div>
                 </div>
                 <div class="hero-image animate-slide-in">
-                    <div class="image-wrapper glass-panel">
-                        <!-- We will generate an abstract AI image here -->
-                        <img src="assets/hero_ai_graphic.png" alt="AI Abstract Graphic" id="hero-img">
+                    <div class="image-wrapper glass-panel hero-video-gallery">
+                        <video id="hero-video-1" class="hero-video active" muted playsinline></video>
+                        <video id="hero-video-2" class="hero-video" muted playsinline></video>
+                        <div class="video-overlay-vignette"></div>
                     </div>
                 </div>
             </div>
@@ -207,8 +209,9 @@
                         </div>
                     </div>
                     <div class="showcase-info">
-                        <div class="showcase-badge">🎵 Music Platform</div>
-                        <h3>SOUNDSCAPE</h3>
+                        <div class="showcase-badge">Music Platform</div>
+                        <h3><a href="https://soundscape-universal.vercel.app/" target="_blank"
+                                class="project-title-link">SOUNDSCAPE</a></h3>
                         <p class="showcase-subtitle">Universal Music Platform</p>
                         <p class="showcase-desc">Nền tảng nghe nhạc trực tuyến tối giản, hỗ trợ playlist cá nhân hóa và
                             phát nhạc từ nhiều nguồn (URL/Playlist). Tích hợp logic xử lý âm thanh nền chuyên sâu.</p>
@@ -238,8 +241,9 @@
                         </div>
                     </div>
                     <div class="showcase-info">
-                        <div class="showcase-badge">🤖 Automation Tool</div>
-                        <h3>ERLC Auto-Rob Tool</h3>
+                        <div class="showcase-badge">Automation Tool</div>
+                        <h3><a href="https://github.com/slender1112232/ERLC-Auto-Rob-Tool-UI" target="_blank"
+                                class="project-title-link">ERLC Auto-Rob Tool</a></h3>
                         <p class="showcase-subtitle">Fan-Made UI Version (.NET 9)</p>
                         <p class="showcase-desc">Phiên bản nâng cao với giao diện Windows hiện đại, tự động hóa các
                             minigame (Lockpicking, ATM, Glass Cutting) và tích hợp hệ thống theo dõi Cooldown chuyên
@@ -396,7 +400,23 @@
                     <div class="contact-links">
                         <a href="https://www.facebook.com/thisisslenderman/" target="_blank"
                             class="btn btn-primary">Facebook Messenger</a>
-                        <a href="mailto:contact@phi-hung.cv" class="btn btn-secondary">Send an Email</a>
+
+                        <a href="https://zalo.me/0387892556" target="_blank" class="btn btn-secondary">Zalo</a>
+
+                        <div class="contact-item" data-value="konan111223@gmail.com">
+                            <button class="btn btn-secondary contact-trigger">Send an Email</button>
+                            <div class="contact-panel glass-panel">
+                                <span class="contact-value">konan111223@gmail.com</span>
+                                <button class="copy-trigger" title="Copy Email">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
