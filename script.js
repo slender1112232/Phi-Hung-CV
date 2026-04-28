@@ -263,8 +263,18 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize all project videos
     document.querySelectorAll('.native-video-container').forEach(setupProjectVideo);
 
-    // --- Contact Reveal & Copy Logic ---
-    const contactItems = document.querySelectorAll('.contact-item');
+    // --- Contact Reveal & Copy Logic (Security Enhanced) ---
+    const emailButton = document.getElementById('email-button');
+    const emailDisplay = document.getElementById('email-display');
+    const emailCopy = document.getElementById('email-copy');
+    const contactItem = document.querySelector('.contact-item');
+
+    // Email Obfuscation Parts
+    const e_p1 = 'konan';
+    const e_p2 = '111223';
+    const e_p3 = '@';
+    const e_p4 = 'gmail.com';
+    const fullEmail = e_p1 + e_p2 + e_p3 + e_p4;
     
     // Create toast element once
     const toast = document.createElement('div');
@@ -277,46 +287,38 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => toast.classList.remove('show'), 2000);
     }
 
-    contactItems.forEach(item => {
-        const trigger = item.querySelector('.contact-trigger');
-        const copyBtn = item.querySelector('.copy-trigger');
-        const valueSpan = item.querySelector('.contact-value');
-        const value = item.getAttribute('data-value');
-
-        if (!trigger || !copyBtn || !valueSpan) return;
-
-        // Toggle Panel
-        trigger.addEventListener('click', (e) => {
+    if (emailButton && emailDisplay) {
+        emailButton.addEventListener('click', (e) => {
             e.stopPropagation();
-            // Close other panels
-            contactItems.forEach(other => {
-                if (other !== item) other.classList.remove('active');
-            });
-            item.classList.toggle('active');
+            contactItem.classList.toggle('active');
+            if (contactItem.classList.contains('active')) {
+                emailDisplay.innerText = fullEmail;
+            }
         });
 
-        // Copy Logic
         const copyToClipboard = () => {
-            navigator.clipboard.writeText(value).then(() => {
+            navigator.clipboard.writeText(fullEmail).then(() => {
                 showToast();
-                item.classList.remove('active');
+                contactItem.classList.remove('active');
             });
         };
 
-        copyBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            copyToClipboard();
-        });
+        if (emailCopy) {
+            emailCopy.addEventListener('click', (e) => {
+                e.stopPropagation();
+                copyToClipboard();
+            });
+        }
         
-        valueSpan.addEventListener('click', (e) => {
+        emailDisplay.addEventListener('click', (e) => {
             e.stopPropagation();
             copyToClipboard();
         });
-    });
+    }
 
     // Close panels when clicking outside
     document.addEventListener('click', () => {
-        contactItems.forEach(item => item.classList.remove('active'));
+        if (contactItem) contactItem.classList.remove('active');
     });
 
     // 3D Tilt Effect for Hero Image
