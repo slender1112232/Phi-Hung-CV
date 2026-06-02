@@ -167,10 +167,11 @@ document.addEventListener('DOMContentLoaded', () => {
     async function fetchVideoStream(videoId) {
         const shuffledInstances = [...PIPED_API_INSTANCES].sort(() => Math.random() - 0.5);
 
-        for (const pipedUrl of shuffledInstances) {
+        // Try at most 2 instances to avoid blocking the user with long loaders
+        for (const pipedUrl of shuffledInstances.slice(0, 2)) {
             try {
                 const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 5000);
+                const timeoutId = setTimeout(() => controller.abort(), 1500);
                 const res = await fetch(`${pipedUrl}/streams/${videoId}`, { signal: controller.signal });
                 clearTimeout(timeoutId);
 
@@ -187,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     return bestStream.url;
                 }
             } catch (e) {
-                console.warn(`[Piped] Instance ${pipedUrl} failed`);
+                console.warn(`[Piped] Instance ${pipedUrl} failed or timed out`);
             }
         }
         return null;
