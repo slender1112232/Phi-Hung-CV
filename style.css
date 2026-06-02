@@ -9,8 +9,9 @@
     --bg-surface: rgba(24, 24, 27, 0.8);
     --bg-glass: rgba(18, 18, 18, 0.7);
 
-    --text-primary: #f4f4f5;
-    --text-secondary: #a1a1aa;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
 
     --neon-blue: #3b82f6;
     /* Tech Blue */
@@ -23,6 +24,7 @@
 
     --font-main: 'Inter', sans-serif;
     --font-heading: 'Be Vietnam Pro', sans-serif;
+    --font-mono: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace;
 
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -130,8 +132,10 @@ body {
 
 /* Typography Utilities */
 .text-neon {
-    color: var(--neon-blue);
-    text-shadow: 0 0 10px var(--neon-blue-glow);
+    background: linear-gradient(135deg, #00f0ff 0%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 8px rgba(0, 240, 255, 0.3));
 }
 
 h1,
@@ -144,10 +148,12 @@ h4,
 
 .section-title {
     font-size: 2.5rem;
-    font-weight: 800;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     margin-bottom: 3rem;
     text-align: center;
     position: relative;
+    color: #ffffff;
 }
 
 .section-title::after {
@@ -777,13 +783,16 @@ h4,
 }
 
 .skill-tag {
-    background: rgba(161, 161, 170, 0.1);
+    background: rgba(161, 161, 170, 0.05);
     border: 1px solid var(--border-glass);
     color: var(--text-secondary);
-    padding: 0.2rem 0.6rem;
+    padding: 0.25rem 0.65rem;
     border-radius: 6px;
-    font-size: 0.8rem;
+    font-size: 0.72rem;
     font-weight: 500;
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
     transition: var(--transition);
 }
 
@@ -1332,12 +1341,15 @@ h4,
 }
 
 .tech-stack span {
-    font-size: 0.8rem;
-    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-family: var(--font-mono);
     color: var(--neon-blue);
-    background: rgba(59, 130, 246, 0.1);
-    padding: 0.25rem 0.75rem;
-    border-radius: 20px;
+    background: rgba(59, 130, 246, 0.05);
+    padding: 0.25rem 0.65rem;
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
 }
 
 /* Responsive Showcase */
@@ -2410,4 +2422,23 @@ h4,
     .glass-panel {
         padding: 1.2rem;
     }
+}
+
+/* Premium Typography highlights and keywords styling */
+.about-bio strong,
+.about-sub-bio strong,
+.philosophy-card p strong,
+.skill-desc strong,
+.showcase-desc strong,
+.mod-card-info p strong,
+.timeline-content p strong,
+.creative-desc strong,
+.highlight-keyword {
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.1rem 0.3rem;
+    background: rgba(59, 130, 246, 0.12);
+    border-radius: 4px;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
 }
