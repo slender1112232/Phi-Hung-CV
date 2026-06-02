@@ -1355,36 +1355,6 @@ h4,
     }
 }
 
-/* Creative Section */
-.creative-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 2rem;
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.creative-card {
-    padding: 1.5rem;
-}
-
-.creative-image {
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--border-glass);
-}
-
-.creative-image img {
-    width: 100%;
-    height: auto;
-    display: block;
-    transition: var(--transition);
-}
-
-.creative-card:hover .creative-image img {
-    transform: scale(1.03);
-}
-
 /* Timeline Section */
 .timeline {
     position: relative;
@@ -1892,18 +1862,6 @@ h4,
     overflow: hidden;
 }
 
-.progress-fill {
-    height: 100%;
-    width: 0;
-    background: linear-gradient(90deg, var(--neon-blue), #60a5fa);
-    border-radius: 3px;
-    transition: width 1.8s cubic-bezier(0.1, 0.8, 0.2, 1);
-}
-
-.section-container.show .progress-fill {
-    width: var(--progress-val);
-}
-
 .skill-desc {
     font-size: 0.88rem;
     line-height: 1.6;
@@ -1964,104 +1922,6 @@ h4,
     font-size: 2.6rem;
     color: #fbbf24;
     text-shadow: 0 0 20px rgba(251, 191, 36, 0.2);
-}
-
-/* Creative Lab Redesign */
-.creative-showcase {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 3rem;
-    align-items: center;
-    padding: 2.5rem;
-    border-radius: 20px;
-}
-
-.creative-visual {
-    position: relative;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid var(--border-glass);
-    aspect-ratio: 16/9;
-    background: #000;
-}
-
-.creative-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.8s ease;
-}
-
-.creative-showcase:hover .creative-img {
-    transform: scale(1.05);
-}
-
-.creative-visual-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(15, 23, 42, 0.5), transparent);
-}
-
-.creative-details {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.creative-badge {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    color: #a78bfa;
-    background: rgba(167, 139, 250, 0.1);
-    border: 1px solid rgba(167, 139, 250, 0.25);
-    padding: 0.3rem 0.75rem;
-    border-radius: 20px;
-    width: fit-content;
-}
-
-.creative-details h3 {
-    font-size: 1.8rem;
-    font-weight: 800;
-    color: #fff;
-}
-
-.creative-desc {
-    font-size: 0.92rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-}
-
-.creative-features {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-top: 0.8rem;
-}
-
-.feature-item {
-    display: flex;
-    gap: 0.8rem;
-    align-items: flex-start;
-}
-
-.feature-icon {
-    font-size: 1.25rem;
-    line-height: 1;
-}
-
-.feature-text h4 {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #fff;
-    margin-bottom: 0.15rem;
-}
-
-.feature-text p {
-    font-size: 0.82rem;
-    line-height: 1.5;
-    color: var(--text-secondary);
 }
 
 /* Timeline Dynamic Progress */
@@ -2408,8 +2268,7 @@ h4,
         margin: 0 auto;
     }
 
-    .about-grid,
-    .creative-showcase {
+    .about-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
     }
@@ -2482,8 +2341,7 @@ h4,
     .skills-grid,
     .skills-grid-4,
     .projects-grid-sm,
-    .mods-columns-container,
-    .creative-grid {
+    .mods-columns-container {
         grid-template-columns: 1fr;
     }
 
