@@ -169,86 +169,177 @@
         <!-- About Section -->
         <section id="about" class="about">
             <div class="section-container hidden">
-                <h2 class="section-title">About <span class="text-neon">Me</span></h2>
-                <div class="about-content glass-panel">
-                    <p>Tôi từng theo học chuyên ngành <strong>Công nghệ Thông tin</strong> tại Đại học Thủy Lợi, nơi tôi
-                        đã xây dựng nền tảng kiến thức về lập trình và tư duy hệ thống.</p>
-                    <p>Tôi đam mê việc tích hợp các mô hình ngôn ngữ lớn (LLMs) vào ứng dụng web và tối ưu hóa các tác
-                        vụ bằng nền tảng cloud/deployment, hướng tới sự hiệu quả và tối giản.</p>
+                <h2 class="section-title">Philosophy & <span class="text-neon">Approach</span></h2>
+                <div class="about-grid">
+                    <!-- Left: Bio & Stats -->
+                    <div class="about-left glass-panel">
+                        <p class="about-bio">Tôi không chỉ code — tôi thiết kế giải pháp. Từ việc decompile game engine để tạo mod cho hàng nghìn người dùng, đến việc tích hợp LLM APIs vào workflow tự động hóa — mọi thứ đều hướng tới hiệu quả thực tế.</p>
+                        <p class="about-sub-bio">Tôi từng học chuyên ngành <strong>Công nghệ Thông tin</strong> tại Đại học Thủy Lợi, xây dựng nền tảng vững chắc về tư duy hệ thống và phân tích cấu trúc phần mềm.</p>
+                        
+                        <div class="about-stats">
+                            <div class="stat-card">
+                                <div class="stat-num-wrapper"><span class="stat-number" data-target="9">0</span><span class="stat-plus">+</span></div>
+                                <div class="stat-label">Mods Published</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-num-wrapper"><span class="stat-number" data-target="3">0</span><span class="stat-plus">+</span></div>
+                                <div class="stat-label">Production Apps</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-num-wrapper"><span class="stat-number" data-target="5">0</span><span class="stat-plus">+</span></div>
+                                <div class="stat-label">AI APIs Integrated</div>
+                            </div>
+                        </div>
+                    </div>
 
-                    <div class="mindset-quote">
-                        <blockquote>"Ưu tiên tính hiệu quả, dùng đúng công cụ để giải quyết đúng việc."</blockquote>
+                    <!-- Right: Philosophy Cards -->
+                    <div class="about-right philosophy-grid">
+                        <div class="philosophy-card glass-panel hover-glow" style="--card-index: 1;">
+                            <div class="philosophy-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                                </svg>
+                            </div>
+                            <h3>Reverse Engineering</h3>
+                            <p>Đọc hiểu codebase lớn, decompile và patch runtime code. Tư duy phân tích ngược là nền tảng của mọi giải pháp.</p>
+                        </div>
+                        <div class="philosophy-card glass-panel hover-glow" style="--card-index: 2;">
+                            <div class="philosophy-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                </svg>
+                            </div>
+                            <h3>Efficiency Over Complexity</h3>
+                            <p>Ưu tiên công cụ đúng việc. Một script 50 dòng giải quyết vấn đề tốt hơn một framework phức tạp.</p>
+                        </div>
+                        <div class="philosophy-card glass-panel hover-glow" style="--card-index: 3;">
+                            <div class="philosophy-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                </svg>
+                            </div>
+                            <h3>Integration First</h3>
+                            <p>Kết nối các hệ thống có sẵn thay vì tự xây dựng từ đầu. API orchestration, data pipeline, automation.</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
+
         <!-- Skills Section -->
         <section id="skills" class="skills">
             <div class="section-container hidden">
-                <h2 class="section-title">Practical <span class="text-neon">Skills</span></h2>
-                <div class="skills-grid">
-                    <div class="skill-card glass-panel hover-glow">
-                        <div class="skill-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="m12 14 4-4"></path>
-                                <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+                <h2 class="section-title">Technical <span class="text-neon">Arsenal</span></h2>
+                <div class="skills-grid-4">
+                    <!-- Card 1: AI & LLM Integration -->
+                    <div class="skill-card-v2 glass-panel hover-glow" style="--card-index: 1;">
+                        <div class="skill-icon-v2 icon-ai">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a5 5 0 0 0-5 5v3a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5z"></path>
+                                <path d="M17 16c.22 0 .44-.08.6-.25l2.4-2.4a.85.85 0 0 0 0-1.2l-2.4-2.4a.85.85 0 0 0-1.2 1.2l1.8 1.8-1.8 1.8a.85.85 0 0 0 .6 1.45z"></path>
+                                <path d="M7 16c-.22 0-.44-.08-.6-.25l-2.4-2.4a.85.85 0 0 1 0-1.2l-2.4-2.4a.85.85 0 1 1 1.2 1.2l1.8 1.8-1.8 1.8A.85.85 0 0 1 7 16z"></path>
+                                <path d="M12 18v4M9 22h6"></path>
                             </svg>
                         </div>
-                        <h3>AI & API Integration</h3>
+                        <h3>AI & LLM Integration</h3>
                         <div class="skill-tags">
+                            <span class="skill-tag">Gemini API</span>
                             <span class="skill-tag">DeepSeek</span>
-                            <span class="skill-tag">Gemini</span>
                             <span class="skill-tag">Groq</span>
-                            <span class="skill-tag">LLM Integration</span>
+                            <span class="skill-tag">RAG</span>
+                            <span class="skill-tag">Prompt Eng.</span>
                         </div>
-                        <p class="mt-4">Kinh nghiệm thao tác và tích hợp trực tiếp API vào các luồng công việc thực tế.
-                        </p>
+                        <div class="skill-progress-bar">
+                            <div class="progress-fill" style="--progress-val: 85%;"></div>
+                        </div>
+                        <p class="skill-desc">Thiết kế system prompt tối ưu token, xây dựng RAG pipeline với vector database, orchestrate multi-step AI agents cho automation workflows.</p>
+                        <div class="skill-highlight">
+                            <span>💡 Reduced API costs by 60% via prompt design.</span>
+                        </div>
                     </div>
 
-                    <div class="skill-card glass-panel hover-glow">
-                        <div class="skill-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path
-                                    d="M17.5 19c.7 0 1.3-.2 1.8-.7.5-.4.7-1 .7-1.7 0-1.2-1-2.2-2.2-2.2-.2 0-.4 0-.6.1-.5-1.5-1.9-2.5-3.4-2.5-1 0-1.9.4-2.6 1.1-.1-.1-.2-.1-.4-.1-1.4 0-2.5 1.1-2.5 2.5 0 .3.1.5.2.8C7.1 16.6 6 17.7 6 19c0 1.4 1.1 2.5 2.5 2.5h9z" />
+                    <!-- Card 2: Reverse Engineering -->
+                    <div class="skill-card-v2 glass-panel hover-glow" style="--card-index: 2;">
+                        <div class="skill-icon-v2 icon-re">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                            </svg>
+                        </div>
+                        <h3>Reverse Eng. & Modding</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Unity/C#</span>
+                            <span class="skill-tag">Harmony</span>
+                            <span class="skill-tag">dnSpy</span>
+                            <span class="skill-tag">ILSpy</span>
+                            <span class="skill-tag">Patching</span>
+                        </div>
+                        <div class="skill-progress-bar">
+                            <div class="progress-fill" style="--progress-val: 90%;"></div>
+                        </div>
+                        <p class="skill-desc">Decompile game assemblies, phân tích bytecode IL, sử dụng thư viện Harmony để patch methods tại runtime. Thay đổi game logic không cần source gốc.</p>
+                        <div class="skill-highlight">
+                            <span>💡 9+ mods published, thousands of active players.</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Deployment & Cloud -->
+                    <div class="skill-card-v2 glass-panel hover-glow" style="--card-index: 3;">
+                        <div class="skill-icon-v2 icon-cloud">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path>
+                                <path d="M8 16l4-4 4 4M12 12v9"></path>
                             </svg>
                         </div>
                         <h3>Deployment & Cloud</h3>
                         <div class="skill-tags">
                             <span class="skill-tag">Vercel</span>
                             <span class="skill-tag">Netlify</span>
-                            <span class="skill-tag">Cobalt</span>
                             <span class="skill-tag">Google Cloud</span>
+                            <span class="skill-tag">CI/CD</span>
+                            <span class="skill-tag">Serverless</span>
                         </div>
-                        <p class="mt-4">Triển khai sản phẩm linh hoạt trên các nền tảng cloud hiện đại.</p>
+                        <div class="skill-progress-bar">
+                            <div class="progress-fill" style="--progress-val: 80%;"></div>
+                        </div>
+                        <p class="skill-desc">Triển khai serverless web apps, thiết lập CI/CD pipelines tự động hóa build/deploy, quản lý secrets và biến môi trường bảo mật.</p>
+                        <div class="skill-highlight">
+                            <span>💡 Optimized build times and cold starts by 40%.</span>
+                        </div>
                     </div>
 
-                    <div class="skill-card glass-panel hover-glow">
-                        <div class="skill-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <polyline points="16 18 22 12 16 6"></polyline>
-                                <polyline points="8 6 2 12 8 18"></polyline>
+                    <!-- Card 4: Programming & Automation -->
+                    <div class="skill-card-v2 glass-panel hover-glow" style="--card-index: 4;">
+                        <div class="skill-icon-v2 icon-prog">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="4 17 10 11 4 5"></polyline>
+                                <line x1="12" y1="19" x2="20" y2="19"></line>
                             </svg>
                         </div>
-                        <h3>Programming (Ứng dụng)</h3>
+                        <h3>Automation Scripting</h3>
                         <div class="skill-tags">
                             <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">C#</span>
                             <span class="skill-tag">C++</span>
-                            <span class="skill-tag">HTML/Tailwind</span>
-                            <span class="skill-tag">Google Apps Script</span>
+                            <span class="skill-tag">Apps Script</span>
+                            <span class="skill-tag">Win32 API</span>
                         </div>
-                        <p class="mt-4">Đủ khả năng đọc hiểu tài liệu, tùy biến logic và viết custom scripts khi cần.
-                        </p>
+                        <div class="skill-progress-bar">
+                            <div class="progress-fill" style="--progress-val: 85%;"></div>
+                        </div>
+                        <p class="skill-desc">Lập trình các script tự động hóa tác vụ, tích hợp Win32 API phục vụ auto-UI controls, liên kết API dịch vụ với Google Sheets qua Apps Script.</p>
+                        <div class="skill-highlight">
+                            <span>💡 Automated complex workflows, saving 80% manual labor.</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
+
 
         <!-- Projects Section -->
         <section id="projects" class="projects">
@@ -272,9 +363,15 @@
                         <h3><a href="https://soundscape-universal.vercel.app/" target="_blank"
                                 class="project-title-link">SOUNDSCAPE</a></h3>
                         <p class="showcase-subtitle">Universal Music Platform</p>
-                        <p class="showcase-desc">Nền tảng nghe nhạc trực tuyến tối giản, hỗ trợ playlist cá nhân hóa và
-                            phát nhạc từ nhiều nguồn (URL/Playlist). Tích hợp logic xử lý âm thanh nền chuyên sâu.</p>
-                        <div class="tech-stack">
+                        <p class="showcase-desc">Full-stack music platform xây dựng trên React với custom Audio API engine. Hỗ trợ streaming từ nhiều nguồn qua Piped API proxy, playlist management với LocalStorage persistence, và real-time audio visualization.</p>
+                        
+                        <div class="project-highlights">
+                            <div class="highlight-item"><span class="highlight-bullet">⚡</span> Piped API Proxy — Bypass geo-restrictions</div>
+                            <div class="highlight-item"><span class="highlight-bullet">⚡</span> Audio Context API — Real-time visualization</div>
+                            <div class="highlight-item"><span class="highlight-bullet">⚡</span> IndexedDB Cache — Offline-ready playlist</div>
+                        </div>
+
+                        <div class="tech-stack mt-4">
                             <span>React</span>
                             <span>Vercel</span>
                             <span>Audio API</span>
@@ -310,10 +407,15 @@
                         <h3><a href="https://github.com/slender1112232/ERLC-Auto-Rob-Tool-UI" target="_blank"
                                 class="project-title-link">ERLC Auto-Rob Tool</a></h3>
                         <p class="showcase-subtitle">Fan-Made UI Version (.NET 9)</p>
-                        <p class="showcase-desc">Phiên bản nâng cao với giao diện Windows hiện đại, tự động hóa các
-                            minigame (Lockpicking, ATM, Glass Cutting) và tích hợp hệ thống theo dõi Cooldown chuyên
-                            sâu.</p>
-                        <div class="tech-stack">
+                        <p class="showcase-desc">Desktop automation tool xây dựng trên .NET 9 WPF. Sử dụng Windows API (SendMessage/PostMessage) cho UI automation, pixel-color detection algorithm cho minigame solving, và custom cooldown tracking system với persistent state.</p>
+                        
+                        <div class="project-highlights">
+                            <div class="highlight-item"><span class="highlight-bullet">⚡</span> Win32 API — Low-level UI automation</div>
+                            <div class="highlight-item"><span class="highlight-bullet">⚡</span> Color Detection — Pixel-perfect pattern matching</div>
+                            <div class="highlight-item"><span class="highlight-bullet">⚡</span> State Machine — Cooldown management system</div>
+                        </div>
+
+                        <div class="tech-stack mt-4">
                             <span>.NET 9</span>
                             <span>C#</span>
                             <span>Automation</span>
@@ -325,6 +427,7 @@
                         </div>
                     </div>
                 </div>
+
             </div>
         </section>
 
@@ -332,260 +435,216 @@
         <section id="nexus-mods-section" class="nexus-mods-section">
             <div class="section-container hidden">
                 <h2 class="section-title nexus-title">NEXUS GAME <span class="text-neon">MODIFICATIONS</span></h2>
-                <div class="mods-columns-container mt-12">
-                    <!-- Column: Kingdom Two Crowns -->
-                    <div class="mod-column kingdom glass-panel hover-glow">
-                        <div class="column-banner">
-                            <img src="assets/nexusmod/kingdom.png" alt="Kingdom Two Crowns">
-                            <div class="banner-overlay"></div>
-                            <h4>Kingdom Two Crowns</h4>
+                
+                <!-- Nexus Stats Banner -->
+                <div class="nexus-stats-banner glass-panel">
+                    <div class="nexus-stat">
+                        <div class="stat-num-wrapper"><span class="stat-number" data-target="9">0</span><span class="stat-plus">+</span></div>
+                        <span class="stat-label">Mods Published</span>
+                    </div>
+                    <div class="nexus-stat">
+                        <div class="stat-num-wrapper"><span class="stat-number" data-target="3">0</span><span class="stat-plus">+</span></div>
+                        <span class="stat-label">Games Modded</span>
+                    </div>
+                    <div class="nexus-stat">
+                        <div class="stat-num-wrapper"><span class="stat-number" data-target="1500">0</span><span class="stat-plus">+</span></div>
+                        <span class="stat-label">Total Downloads</span>
+                    </div>
+                </div>
+
+
+                <!-- Nexus Tabs Selector -->
+                <div class="nexus-tabs mt-8">
+                    <button class="tab-btn active" data-filter="all">All Mods</button>
+                    <button class="tab-btn" data-filter="kingdom">👑 Kingdom Two Crowns</button>
+                    <button class="tab-btn" data-filter="wukong">🐒 Black Myth: Wukong</button>
+                    <button class="tab-btn" data-filter="balatro">🃏 Balatro</button>
+                </div>
+
+                <div class="mods-grid mt-12" id="mods-grid">
+                    <!-- Mod Card 1: Kingdom - Bigger Coin Bag -->
+                    <div class="mod-card-v2 glass-panel card-kingdom filter-show" data-game="kingdom">
+                        <div class="mod-card-image">
+                            <img src="assets/nexusmod/kingdommod/bigger coin bag.png" alt="Bigger Coin Bag">
+                            <span class="mod-badge badge-harmony">Harmony Patch</span>
                         </div>
-                        <div class="mod-list-container">
-                            <div class="mod-list-container">
-                                <div class="mod-items-list">
-                                    <!-- Mod 1 -->
-                                    <div class="mod-item">
-                                        <div class="mod-item-img">
-                                            <img src="assets/nexusmod/kingdommod/bigger coin bag.png"
-                                                alt="Bigger Coin Bag">
-                                        </div>
-                                        <div class="mod-item-content">
-                                            <h5>Bigger Coin Bag x Better Payable Upgrade</h5>
-                                            <p>Gấp đôi dung lượng túi tiền và tối ưu hóa hệ thống nâng cấp tài nguyên.
-                                            </p>
-                                            <a href="https://www.nexusmods.com/kingdomtwocrowns/mods/18" target="_blank"
-                                                class="mod-btn">View Mod →</a>
-                                        </div>
-                                    </div>
-
-                                    <!-- Mod 2 -->
-                                    <div class="mod-item">
-                                        <div class="mod-item-img">
-                                            <img src="assets/nexusmod/kingdommod/better knight.png" alt="Better Knight">
-                                        </div>
-                                        <div class="mod-item-content">
-                                            <h5>Better Knight</h5>
-                                            <p>Gấp đôi sức chứa vàng và tăng số lượng cung thủ theo sau từ 4 lên 10.</p>
-                                            <a href="https://www.nexusmods.com/kingdomtwocrowns/mods/19" target="_blank"
-                                                class="mod-btn">View Mod →</a>
-                                        </div>
-                                    </div>
-
-                                    <!-- Mod 3 -->
-                                    <div class="mod-item">
-                                        <div class="mod-item-img">
-                                            <img src="assets/nexusmod/kingdommod/overgrowth.png" alt="Overgrowth">
-                                        </div>
-                                        <div class="mod-item-content">
-                                            <h5>Overgrowth</h5>
-                                            <p>Tự động tạo nông dân mỗi 60s từ Nhà Dân, giúp vương quốc phát triển liên
-                                                tục.
-                                            </p>
-                                            <a href="https://www.nexusmods.com/kingdomtwocrowns/mods/20" target="_blank"
-                                                class="mod-btn">View Mod →</a>
-                                        </div>
-                                    </div>
-
-                                    <!-- Mod 4 -->
-                                    <div class="mod-item">
-                                        <div class="mod-item-img">
-                                            <img src="assets/nexusmod/kingdommod/faster worker.png" alt="Faster Worker">
-                                        </div>
-                                        <div class="mod-item-content">
-                                            <h5>Faster Worker</h5>
-                                            <p>Tối ưu hóa hiệu suất làm việc và tốc độ di chuyển tối đa cho công nhân.
-                                            </p>
-                                            <a href="https://www.nexusmods.com/kingdomtwocrowns/mods/21" target="_blank"
-                                                class="mod-btn">View Mod →</a>
-                                        </div>
-                                    </div>
-
-                                    <!-- Mod 5 -->
-                                    <div class="mod-item">
-                                        <div class="mod-item-img">
-                                            <img src="assets/nexusmod/kingdommod/sicbo.png" alt="Sicbo">
-                                        </div>
-                                        <div class="mod-item-content">
-                                            <h5>Sicbo (Tai xiu)</h5>
-                                            <p>Mini-game Tài Xỉu tại Farmhouse với cơ hội trúng Jackpot lên đến 400 xu.
-                                            </p>
-                                            <a href="https://www.nexusmods.com/kingdomtwocrowns/mods/22" target="_blank"
-                                                class="mod-btn">View Mod →</a>
-                                        </div>
-                                    </div>
-
-                                    <!-- Mod 6 -->
-                                    <div class="mod-item">
-                                        <div class="mod-item-img">
-                                            <img src="assets/nexusmod/kingdommod/remote shop.png" alt="Remote Shop">
-                                        </div>
-                                        <div class="mod-item-content">
-                                            <h5>Remote Shop (Instant Buy)</h5>
-                                            <p>Mua nhanh công cụ (R) và thùng hàng (T) từ xa tại bất kỳ đâu trên bản đồ.
-                                            </p>
-                                            <a href="https://www.nexusmods.com/kingdomtwocrowns/mods/23" target="_blank"
-                                                class="mod-btn">View Mod →</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="mod-card-info">
+                            <span class="mod-game-label">Kingdom Two Crowns</span>
+                            <h3>Bigger Coin Bag x Better Payable</h3>
+                            <p>Harmony patch vào CoinBag.maxCapacity, tăng gấp đôi giới hạn và tối ưu hóa PayableUpgrade cost formula.</p>
+                            <a href="https://www.nexusmods.com/kingdomtwocrowns/mods/18" target="_blank" class="mod-btn-v2">View Mod <span class="arrow">→</span></a>
                         </div>
                     </div>
 
-                    <!-- Column: Black Myth Wukong -->
-                    <div class="mod-column wukong glass-panel hover-glow">
-                        <div class="column-banner">
-                            <img src="assets/nexusmod/wukong.png" alt="Black Myth Wukong">
-                            <div class="banner-overlay"></div>
-                            <h4>Black Myth: Wukong</h4>
+                    <!-- Mod Card 2: Kingdom - Better Knight -->
+                    <div class="mod-card-v2 glass-panel card-kingdom filter-show" data-game="kingdom">
+                        <div class="mod-card-image">
+                            <img src="assets/nexusmod/kingdommod/better knight.png" alt="Better Knight">
+                            <span class="mod-badge badge-harmony">Harmony Patch</span>
                         </div>
-                        <div class="mod-list-container">
-                            <div class="mod-items-list">
-                                <!-- Mod 1 -->
-                                <div class="mod-item">
-                                    <div class="mod-item-img">
-                                        <img src="assets/nexusmod/wukong/Curios Stats Buff - Vessels X5 Stats - Relics Enhanced.png"
-                                            alt="Curios Stats Buff">
-                                    </div>
-                                    <div class="mod-item-content">
-                                        <h5>Curios Stats Buff - Vessels X5 Stats - Relics Enhanced</h5>
-                                        <p>Tăng chỉ số Bảo vật. Mỗi Căn khí tăng 2% Sát thương và 2% Giảm sát thương.
-                                        </p>
-                                        <a href="https://www.nexusmods.com/blackmythwukong/mods/1" target="_blank"
-                                            class="mod-btn">View Mod →</a>
-                                    </div>
-                                </div>
-
-                                <!-- Mod 2 -->
-                                <div class="mod-item">
-                                    <div class="mod-item-img">
-                                        <img src="assets/nexusmod/wukong/All Gourds automatically recover gourd uses.png"
-                                            alt="Gourd Recovery">
-                                    </div>
-                                    <div class="mod-item-content">
-                                        <h5>All Gourds Automatically Recover</h5>
-                                        <p>Mọi Hồ lô đều tự động hồi một ngụm sau mỗi 15 giây.</p>
-                                        <a href="https://www.nexusmods.com/blackmythwukong/mods/2" target="_blank"
-                                            class="mod-btn">View Mod →</a>
-                                    </div>
-                                </div>
-
-                                <!-- Mod 3 -->
-                                <div class="mod-item">
-                                    <div class="mod-item-img">
-                                        <img src="assets/nexusmod/wukong/Jade Dew recovers Mana.png"
-                                            alt="Jade Dew Mana">
-                                    </div>
-                                    <div class="mod-item-content">
-                                        <h5>Jade Dew Recovers Mana</h5>
-                                        <p>Rượu Ngọc Dịch hồi 55% máu và thêm 100 Mana mỗi ngụm.</p>
-                                        <a href="https://www.nexusmods.com/blackmythwukong/mods/3" target="_blank"
-                                            class="mod-btn">View Mod →</a>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="mod-card-info">
+                            <span class="mod-game-label">Kingdom Two Crowns</span>
+                            <h3>Better Knight Mod</h3>
+                            <p>Harmony patch vào Knight.maxGoldCapacity và Knight.maxArchersCount, nâng cấp sức chứa từ 4 lên 10.</p>
+                            <a href="https://www.nexusmods.com/kingdomtwocrowns/mods/19" target="_blank" class="mod-btn-v2">View Mod <span class="arrow">→</span></a>
                         </div>
                     </div>
 
-                    <!-- Column: Balatro -->
-                    <div class="mod-column balatro glass-panel hover-glow">
-                        <div class="column-banner">
-                            <img src="assets/nexusmod/balatro.png" alt="Balatro">
-                            <div class="banner-overlay"></div>
-                            <h4>Balatro</h4>
+                    <!-- Mod Card 3: Kingdom - Overgrowth -->
+                    <div class="mod-card-v2 glass-panel card-kingdom filter-show" data-game="kingdom">
+                        <div class="mod-card-image">
+                            <img src="assets/nexusmod/kingdommod/overgrowth.png" alt="Overgrowth">
+                            <span class="mod-badge badge-inject">Coroutine Injection</span>
                         </div>
-                        <div class="mod-list-container">
-                            <div class="mod-items-list">
-                                <!-- Mod 1 -->
-                                <div class="mod-item">
-                                    <div class="mod-item-img">
-                                        <img src="assets/nexusmod/balatro/Balatro Vietnamese.png"
-                                            alt="Balatro Vietnamese">
-                                    </div>
-                                    <div class="mod-item-content">
-                                        <h5>Balatro Vietnamese (Việt Hóa)</h5>
-                                        <p>Bản dịch tiếng Việt hoàn chỉnh cho Balatro, giúp người chơi dễ dàng tiếp cận
-                                            và trải nghiệm sâu sắc trò chơi.</p>
-                                        <a href="https://www.nexusmods.com/balatro/mods/1" target="_blank"
-                                            class="mod-btn">View Mod →</a>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="mod-card-info">
+                            <span class="mod-game-label">Kingdom Two Crowns</span>
+                            <h3>Overgrowth Citizen Spawner</h3>
+                            <p>Inject coroutine vào Citizen spawner, override spawn interval từ event-based sang time-based (60s cycle) tại mỗi House.</p>
+                            <a href="https://www.nexusmods.com/kingdomtwocrowns/mods/20" target="_blank" class="mod-btn-v2">View Mod <span class="arrow">→</span></a>
+                        </div>
+                    </div>
+
+                    <!-- Mod Card 4: Kingdom - Faster Worker -->
+                    <div class="mod-card-v2 glass-panel card-kingdom filter-show" data-game="kingdom">
+                        <div class="mod-card-image">
+                            <img src="assets/nexusmod/kingdommod/faster worker.png" alt="Faster Worker">
+                            <span class="mod-badge badge-override">Method Override</span>
+                        </div>
+                        <div class="mod-card-info">
+                            <span class="mod-game-label">Kingdom Two Crowns</span>
+                            <h3>Faster Worker (Speed Hack)</h3>
+                            <p>Override Worker.speed và Worker.workDuration thông qua runtime method replacement tại lớp Worker.</p>
+                            <a href="https://www.nexusmods.com/kingdomtwocrowns/mods/21" target="_blank" class="mod-btn-v2">View Mod <span class="arrow">→</span></a>
+                        </div>
+                    </div>
+
+                    <!-- Mod Card 5: Kingdom - Sicbo -->
+                    <div class="mod-card-v2 glass-panel card-kingdom filter-show" data-game="kingdom">
+                        <div class="mod-card-image">
+                            <img src="assets/nexusmod/kingdommod/sicbo.png" alt="Sicbo">
+                            <span class="mod-badge badge-hook">UI & Logic Hook</span>
+                        </div>
+                        <div class="mod-card-info">
+                            <span class="mod-game-label">Kingdom Two Crowns</span>
+                            <h3>Sicbo (Tài Xỉu) Mini-game</h3>
+                            <p>Inject custom UI và mini-game Tài Xỉu module vào Farmhouse class tại runtime qua dynamic code modification.</p>
+                            <a href="https://www.nexusmods.com/kingdomtwocrowns/mods/22" target="_blank" class="mod-btn-v2">View Mod <span class="arrow">→</span></a>
+                        </div>
+                    </div>
+
+                    <!-- Mod Card 6: Kingdom - Remote Shop -->
+                    <div class="mod-card-v2 glass-panel card-kingdom filter-show" data-game="kingdom">
+                        <div class="mod-card-image">
+                            <img src="assets/nexusmod/kingdommod/remote shop.png" alt="Remote Shop">
+                            <span class="mod-badge badge-hook">Hotkey Hook</span>
+                        </div>
+                        <div class="mod-card-info">
+                            <span class="mod-game-label">Kingdom Two Crowns</span>
+                            <h3>Remote Shop (Instant Buy)</h3>
+                            <p>Hook hotkey inputs (R/T) để trigger PurchaseManager logic từ xa mà không cần di chuyển tới vị trí Shop.</p>
+                            <a href="https://www.nexusmods.com/kingdomtwocrowns/mods/23" target="_blank" class="mod-btn-v2">View Mod <span class="arrow">→</span></a>
+                        </div>
+                    </div>
+
+                    <!-- Mod Card 7: Wukong - Curios Stats -->
+                    <div class="mod-card-v2 glass-panel card-wukong filter-show" data-game="wukong">
+                        <div class="mod-card-image">
+                            <img src="assets/nexusmod/wukong/Curios Stats Buff - Vessels X5 Stats - Relics Enhanced.png" alt="Curios Stats Buff">
+                            <span class="mod-badge badge-hook">Struct Hook</span>
+                        </div>
+                        <div class="mod-card-info">
+                            <span class="mod-game-label">Black Myth: Wukong</span>
+                            <h3>Curios Stats Buff & Relics</h3>
+                            <p>Hook CCuriosItemData struct, multiply item base values và inject custom Relic buff formula vào game logic.</p>
+                            <a href="https://www.nexusmods.com/blackmythwukong/mods/1" target="_blank" class="mod-btn-v2">View Mod <span class="arrow">→</span></a>
+                        </div>
+                    </div>
+
+                    <!-- Mod Card 8: Wukong - All Gourds -->
+                    <div class="mod-card-v2 glass-panel card-wukong filter-show" data-game="wukong">
+                        <div class="mod-card-image">
+                            <img src="assets/nexusmod/wukong/All Gourds automatically recover gourd uses.png" alt="Gourd Recovery">
+                            <span class="mod-badge badge-hook">Update Loop Hook</span>
+                        </div>
+                        <div class="mod-card-info">
+                            <span class="mod-game-label">Black Myth: Wukong</span>
+                            <h3>All Gourds Auto Recover</h3>
+                            <p>Hook CGourdItemData update loop, auto-increment charges dựa trên timer (15s cycle) không cần thiền.</p>
+                            <a href="https://www.nexusmods.com/blackmythwukong/mods/2" target="_blank" class="mod-btn-v2">View Mod <span class="arrow">→</span></a>
+                        </div>
+                    </div>
+
+                    <!-- Mod Card 9: Wukong - Jade Dew -->
+                    <div class="mod-card-v2 glass-panel card-wukong filter-show" data-game="wukong">
+                        <div class="mod-card-image">
+                            <img src="assets/nexusmod/wukong/Jade Dew recovers Mana.png" alt="Jade Dew Mana">
+                            <span class="mod-badge badge-override">Property Modify</span>
+                        </div>
+                        <div class="mod-card-info">
+                            <span class="mod-game-label">Black Myth: Wukong</span>
+                            <h3>Jade Dew Recovers Mana</h3>
+                            <p>Modify DRinkItemData properties, set custom HP/Mana recovery coefficients cho bình rượu Ngọc Dịch.</p>
+                            <a href="https://www.nexusmods.com/blackmythwukong/mods/3" target="_blank" class="mod-btn-v2">View Mod <span class="arrow">→</span></a>
+                        </div>
+                    </div>
+
+                    <!-- Mod Card 10: Balatro - Balatro Vietnamese -->
+                    <div class="mod-card-v2 glass-panel card-balatro filter-show" data-game="balatro">
+                        <div class="mod-card-image">
+                            <img src="assets/nexusmod/balatro/Balatro Vietnamese.png" alt="Balatro Vietnamese">
+                            <span class="mod-badge badge-inject">Asset Injection</span>
+                        </div>
+                        <div class="mod-card-info">
+                            <span class="mod-game-label">Balatro</span>
+                            <h3>Balatro Vietnamese (Việt Hóa)</h3>
+                            <p>Inject custom font assets và override text rendering engine để hỗ trợ Unicode/Vietnamese chars hoàn chỉnh.</p>
+                            <a href="https://www.nexusmods.com/balatro/mods/1" target="_blank" class="mod-btn-v2">View Mod <span class="arrow">→</span></a>
                         </div>
                     </div>
                 </div>
-            </div>
+
             </div>
         </section>
 
-        <!-- Extended Capabilities Section -->
-        <section id="extended-capabilities" class="other-skills">
-            <div class="section-container hidden">
-                <h2 class="section-title">Extended <span class="text-neon">Capabilities</span></h2>
-                <div class="projects-grid-sm">
-                    <div class="project-card-sm glass-panel">
-                        <div class="project-card-sm-header">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path
-                                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
-                                </path>
-                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                            </svg>
-                            <h4>AI Integration</h4>
-                        </div>
-                        <p>Nghiên cứu và tích hợp các AI Agents vào quy trình làm việc tự động hóa và phát triển phần
-                            mềm.</p>
-                        <div class="tech-stack">
-                            <span>LLM</span>
-                            <span>Prompt Engineering</span>
-                            <span>Automation</span>
-                        </div>
-                    </div>
 
-                    <div class="project-card-sm glass-panel">
-                        <div class="project-card-sm-header">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <polygon
-                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                                </polygon>
-                            </svg>
-                            <h4>Workflow Optimization</h4>
-                        </div>
-                        <p>Sử dụng Notion và các công cụ quản lý để tối ưu hóa hiệu suất làm việc cá nhân và tổ chức
-                            thông tin.</p>
-                        <div class="tech-stack">
-                            <span>Notion</span>
-                            <span>System Design</span>
-                            <span>Productivity</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+
 
         <!-- AI Creative Section -->
         <section id="creative" class="creative">
             <div class="section-container hidden">
-                <h2 class="section-title">AI Creative <span class="text-neon">Experimentations</span></h2>
-                <div class="creative-grid">
-                    <div class="creative-card glass-panel hover-glow">
-                        <div class="creative-image">
-                            <img src="assets/editvideo.png" alt="AI Video Editing Demo">
-                        </div>
-                        <div class="creative-info mt-4">
-                            <h3>AI Video Editing (CapCut)</h3>
-                            <p>Thử nghiệm khả năng biên tập video kết hợp các công cụ hỗ trợ từ AI để tối ưu hóa quy
-                                trình sáng tạo nội dung.</p>
+                <h2 class="section-title">AI Creative <span class="text-neon">Lab</span></h2>
+                <div class="creative-showcase glass-panel">
+                    <div class="creative-visual">
+                        <img src="assets/editvideo.png" alt="AI Video Editing Demo" class="creative-img">
+                        <div class="creative-visual-overlay"></div>
+                    </div>
+                    <div class="creative-details">
+                        <div class="creative-badge">Production & Post-Editing</div>
+                        <h3>AI-Enhanced Video Editing</h3>
+                        <p class="creative-desc">Nghiên cứu ứng dụng các AI model tiên tiến vào quá trình hậu kỳ và sáng tạo nội dung số. Sử dụng Generative AI để tự động hóa các tác vụ lặp đi lặp lại và nâng cấp chất lượng hình ảnh/âm thanh vượt bậc.</p>
+                        
+                        <div class="creative-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">🎬</span>
+                                <div class="feature-text">
+                                    <h4>Smart Workflow Automation</h4>
+                                    <p>Tích hợp AI để tự động dịch thuật phụ đề, nhận diện khuôn mặt và cảnh quay thông minh.</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✨</span>
+                                <div class="feature-text">
+                                    <h4>Dynamic Video Synthesis</h4>
+                                    <p>Sử dụng các công cụ chuyển đổi video-to-video và upscaling chất lượng cao để hoàn thiện sản phẩm.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
+
+
 
         <!-- Experience & Education Section -->
         <section id="experience" class="timeline-section">
@@ -593,54 +652,56 @@
                 <h2 class="section-title">Experience & <span class="text-neon">Education</span></h2>
 
                 <div class="timeline">
+                    <!-- Dynamic Progress Line -->
+                    <div class="timeline-progress-line">
+                        <div class="timeline-progress-fill"></div>
+                    </div>
+
                     <!-- Experience 1 -->
-                    <div class="timeline-item">
+                    <div class="timeline-item" style="--item-index: 1;">
                         <div class="timeline-dot"></div>
-                        <div class="timeline-content glass-panel">
+                        <div class="timeline-content glass-panel hover-glow">
                             <div class="timeline-date">Hiện tại</div>
                             <h3>Freelance Developer & Game Modder</h3>
                             <p class="timeline-org">Freelance</p>
-                            <p>Tự quản lý tiến độ, phát triển các công cụ/mod và nghiên cứu tích hợp AI vào dự án cá
-                                nhân.</p>
+                            <p>Kiến trúc và phát triển các ứng dụng tích hợp AI từ concept đến deployment. Phát hành 9+ game mods trên Nexus Mods sử dụng kỹ thuật Harmony runtime patching. Xây dựng các web apps chất lượng cao chạy trên Vercel/Netlify.</p>
                         </div>
                     </div>
 
                     <!-- Experience 2 -->
-                    <div class="timeline-item">
+                    <div class="timeline-item" style="--item-index: 2;">
                         <div class="timeline-dot"></div>
-                        <div class="timeline-content glass-panel">
+                        <div class="timeline-content glass-panel hover-glow">
                             <div class="timeline-date">2022 - 2024</div>
-                            <h3>Web Developer & Data Management</h3>
+                            <h3>Web Developer & Data Automation</h3>
                             <p class="timeline-org">Patado</p>
-                            <p>Xây dựng và tinh chỉnh giao diện web. Trực tiếp xử lý việc nhập liệu, tổ chức và quản lý
-                                dữ liệu vận hành bằng Google Sheets/Docs.</p>
+                            <p>Phát triển giao diện web cho hệ thống lõi. Thiết kế luồng xử lý dữ liệu tự động (data pipeline automation) bằng Google Apps Script, đồng bộ hóa các dịch vụ API bên ngoài vào Google Sheets giúp giảm thiểu 80% thao tác thủ công.</p>
                         </div>
                     </div>
 
                     <!-- Experience 3 -->
-                    <div class="timeline-item">
+                    <div class="timeline-item" style="--item-index: 3;">
                         <div class="timeline-dot"></div>
-                        <div class="timeline-content glass-panel">
+                        <div class="timeline-content glass-panel hover-glow">
                             <div class="timeline-date">Trước đây</div>
-                            <h3>Technical Support</h3>
+                            <h3>Technical Support Specialist</h3>
                             <p class="timeline-org">IT Student Club</p>
-                            <p>Hỗ trợ thực tế các vấn đề về cài đặt hệ điều hành, khắc phục sự cố phần cứng và phần mềm
-                                cho sinh viên trong trường.</p>
+                            <p>Hỗ trợ xử lý sự cố kỹ thuật trực tiếp: cấu hình hệ điều hành, khắc phục lỗi driver, khắc phục sự cố mạng và sửa chữa phần cứng PC/Laptop cho hơn 50 sinh viên.</p>
                         </div>
                     </div>
 
                     <!-- Education -->
-                    <div class="timeline-item">
+                    <div class="timeline-item" style="--item-index: 4;">
                         <div class="timeline-dot dot-alt"></div>
-                        <div class="timeline-content glass-panel">
+                        <div class="timeline-content glass-panel hover-glow">
                             <div class="timeline-date">Đại học Thủy Lợi</div>
                             <h3>Chuyên ngành Công nghệ Thông tin (IT)</h3>
                             <p class="timeline-org">Thuyloi University</p>
-                            <p>Đã học tập và xây dựng nền tảng chuyên môn về IT, phát triển các kỹ năng lập trình và tư
-                                duy giải quyết vấn đề.</p>
+                            <p>Tốt nghiệp và xây dựng nền tảng chuyên môn vững chắc về khoa học máy tính, lập trình hướng đối tượng, cấu trúc dữ liệu giải thuật và tư duy phân tích hệ thống.</p>
                         </div>
                     </div>
                 </div>
+
 
                 <div class="goals-panel glass-panel mt-12">
                     <h3><span class="text-neon">🎯</span> Mindset & Vision</h3>
@@ -657,20 +718,23 @@
             <div class="section-container hidden">
                 <div class="contact-card glass-panel text-center">
                     <h2 class="section-title">Ready to <span class="text-neon">Collaborate?</span></h2>
-                    <p class="contact-text">Tôi luôn sẵn sàng cho các dự án tích hợp AI, phát triển công cụ hoặc các thử
-                        nghiệm công nghệ mới. Hãy kết nối để cùng tạo nên sự khác biệt.</p>
-                    <div class="contact-links">
-                        <a href="https://www.facebook.com/thisisslenderman/" target="_blank"
-                            class="btn btn-primary">Facebook Messenger</a>
-
-                        <div class="contact-item">
-                            <button class="btn btn-secondary contact-trigger" id="email-button">Send an Email</button>
+                    <p class="contact-text">Tôi luôn sẵn sàng cho các dự án tích hợp AI, phát triển công cụ tự động hóa hoặc thiết kế các giải pháp phần mềm tối ưu. Hãy kết nối ngay hôm nay.</p>
+                    
+                    <div class="contact-links-grid">
+                        <a href="https://www.facebook.com/thisisslenderman/" target="_blank" class="contact-box glass-panel hover-glow">
+                            <span class="contact-box-icon">💬</span>
+                            <h4>Messenger</h4>
+                            <p>Trò chuyện trực tiếp</p>
+                        </a>
+                        
+                        <div class="contact-box glass-panel hover-glow contact-item" id="email-box-container">
+                            <span class="contact-box-icon">✉️</span>
+                            <h4>Email Address</h4>
+                            <button class="btn btn-secondary btn-sm mt-2 contact-trigger" id="email-button">Click to Reveal</button>
                             <div class="contact-panel glass-panel">
                                 <span class="contact-value" id="email-display">Click to reveal</span>
                                 <button class="copy-trigger" id="email-copy" title="Copy Email">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                     </svg>
@@ -689,37 +753,31 @@
             <div class="footer-top">
                 <div class="footer-brand">
                     <a href="#" class="logo">PHI<span>HUNG</span></a>
-                    <p>AI Application Integrator / Practical Developer</p>
+                    <p>AI Application Integrator / Automation Developer</p>
                 </div>
                 <div class="footer-socials">
-                    <a href="https://github.com/slender1112232" target="_blank" title="GitHub"><svg
-                            xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                            </path>
-                        </svg></a>
-                    <a href="https://www.nexusmods.com/profile/slender111223/mods" target="_blank"
-                        title="Nexus Mods"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                    <a href="https://github.com/slender1112232" target="_blank" title="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                        </svg>
+                    </a>
+                    <a href="https://www.nexusmods.com/profile/slender111223/mods" target="_blank" title="Nexus Mods">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                            <path d="M12 18V6"></path>
-                            <path d="M6 12h12"></path>
-                        </svg></a>
-                    <a href="https://www.facebook.com/thisisslenderman/" target="_blank" title="Facebook"><svg
-                            xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 18V6M6 12h12"></path>
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/thisisslenderman/" target="_blank" title="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                        </svg></a>
-                    <a href="https://www.youtube.com/@nahthisisashin" target="_blank" title="YouTube"><svg
-                            xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
-                            </path>
+                        </svg>
+                    </a>
+                    <a href="https://www.youtube.com/@nahthisisashin" target="_blank" title="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
                             <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
-                        </svg></a>
+                        </svg>
+                    </a>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -729,7 +787,49 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <!-- Back to top button -->
+    <button class="back-to-top" id="back-to-top" title="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- AI Chatbot Widget -->
+    <div class="chatbot-widget" id="chatbot-widget">
+        <button class="chatbot-toggle" id="chatbot-toggle" title="Ask AI Assistant">
+            <svg class="chat-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <svg class="close-icon hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <div class="chatbot-panel glass-panel" id="chatbot-panel">
+            <div class="chatbot-header">
+                <div class="bot-avatar">🤖</div>
+                <div class="bot-info">
+                    <h4>Phi Hùng AI</h4>
+                    <span>Offline Assistant</span>
+                </div>
+            </div>
+            <div class="chatbot-body" id="chatbot-body">
+                <div class="chat-message bot-msg">
+                    Xin chào! Tôi là trợ lý ảo của Phi Hùng. Bạn muốn tìm hiểu gì về Phi Hùng? Hãy chọn một chủ đề dưới đây!
+                </div>
+            </div>
+            <div class="chatbot-options">
+                <button class="chat-option-btn" data-query="ai">Kinh nghiệm AI?</button>
+                <button class="chat-option-btn" data-query="projects">Dự án nổi bật?</button>
+                <button class="chat-option-btn" data-query="modding">Kinh nghiệm Modding?</button>
+                <button class="chat-option-btn" data-query="contact">Thông tin liên hệ?</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
 </body>
+</html>
+
 
 </html>

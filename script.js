@@ -436,4 +436,176 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initHeroVideoGallery();
 
+    // --- Counter Animation for Stats ---
+    function animateCounters() {
+        const counters = document.querySelectorAll('.stat-number');
+        const countObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'), 10);
+                    const duration = 1500; // ms
+                    const startTime = performance.now();
+
+                    function updateCount(now) {
+                        const elapsed = now - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const easeProgress = progress * (2 - progress); // easeOutQuad
+                        const currentValue = Math.floor(easeProgress * target);
+                        
+                        if (target > 500) {
+                            counter.innerText = currentValue.toLocaleString();
+                        } else {
+                            counter.innerText = currentValue;
+                        }
+
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCount);
+                        } else {
+                            if (target > 500) {
+                                counter.innerText = target.toLocaleString();
+                            } else {
+                                counter.innerText = target;
+                            }
+                        }
+                    }
+                    requestAnimationFrame(updateCount);
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        counters.forEach(counter => countObserver.observe(counter));
+    }
+    animateCounters();
+
+    // --- Timeline Scroll Progress Bar ---
+    const timeline = document.querySelector('.timeline');
+    const timelineProgressFill = document.querySelector('.timeline-progress-fill');
+    
+    if (timeline && timelineProgressFill) {
+        window.addEventListener('scroll', () => {
+            const rect = timeline.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            const triggerPoint = windowHeight * 0.7; // Fill progress when elements are in view
+            const timelineHeight = rect.height;
+            const scrolledDistance = triggerPoint - rect.top;
+            
+            let percent = (scrolledDistance / timelineHeight) * 100;
+            percent = Math.max(0, Math.min(percent, 100));
+            timelineProgressFill.style.height = percent + '%';
+        });
+    }
+
+    // --- Back To Top Button ---
+    const backToTopBtn = document.getElementById('back-to-top');
+    if (backToTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+
+    // --- AI Chatbot Panel Logic ---
+    const chatbotWidget = document.getElementById('chatbot-widget');
+    const chatbotToggle = document.getElementById('chatbot-toggle');
+    const chatbotPanel = document.getElementById('chatbot-panel');
+    const chatbotBody = document.getElementById('chatbot-body');
+    const optionBtns = document.querySelectorAll('.chat-option-btn');
+
+    if (chatbotToggle && chatbotWidget && chatbotBody) {
+        chatbotToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            chatbotWidget.classList.toggle('active');
+        });
+
+        chatbotPanel.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+
+        // Close when clicking outside
+        document.addEventListener('click', () => {
+            chatbotWidget.classList.remove('active');
+        });
+
+        const responses = {
+            ai: "Phi Hùng có kinh nghiệm tích hợp API các mô hình như Gemini, DeepSeek, Groq. Anh ấy tối ưu prompt tiết kiệm chi phí, xây dựng vector pipeline cho RAG và orchestrate các AI Agent tự động hóa công việc.",
+            projects: "Dự án nổi bật nhất của Phi Hùng là SOUNDSCAPE - nền tảng nghe nhạc trực tuyến chạy trên React với custom Audio Context API, và ERLC Auto-Rob Tool - phần mềm tự động hóa minigame viết bằng .NET 9 C#.",
+            modding: "Phi Hùng là một game modder tích cực trên Nexus Mods với 9+ bản mod đã xuất bản. Anh ấy có kỹ năng dịch ngược (Reverse Engineering) game, decompile code bằng dnSpy/ILSpy và runtime patching bằng Harmony library.",
+            contact: "Bạn có thể liên hệ Phi Hùng qua Facebook Messenger hoặc gửi Email trực tiếp bằng cách click Reveal ở phần Contact. Email của anh ấy là: konan111223@gmail.com."
+        };
+
+        optionBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const query = btn.getAttribute('data-query');
+                const text = btn.innerText;
+
+                // 1. Add user message
+                const userMsg = document.createElement('div');
+                userMsg.className = 'chat-message user-msg';
+                userMsg.innerText = text;
+                chatbotBody.appendChild(userMsg);
+                chatbotBody.scrollTop = chatbotBody.scrollHeight;
+
+                // 2. Simulate typing
+                const typingMsg = document.createElement('div');
+                typingMsg.className = 'chat-message bot-msg typing';
+                typingMsg.innerText = "...";
+                chatbotBody.appendChild(typingMsg);
+                chatbotBody.scrollTop = chatbotBody.scrollHeight;
+
+                setTimeout(() => {
+                    // Remove typing placeholder
+                    typingMsg.remove();
+
+                    // Add bot message
+                    const botMsg = document.createElement('div');
+                    botMsg.className = 'chat-message bot-msg';
+                    botMsg.innerText = responses[query] || "Xin lỗi, tôi chưa có dữ liệu cho câu hỏi này.";
+                    chatbotBody.appendChild(botMsg);
+                    chatbotBody.scrollTop = chatbotBody.scrollHeight;
+                }, 600);
+            });
+        });
+    }
+
+    // --- Nexus Mods Filter Tabs Logic ---
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const modCards = document.querySelectorAll('.mod-card-v2');
+
+    if (tabBtns.length > 0 && modCards.length > 0) {
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 1. Set active tab style
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // 2. Filter mod cards
+                const filterValue = btn.getAttribute('data-filter');
+
+                modCards.forEach(card => {
+                    const cardGame = card.getAttribute('data-game');
+                    if (filterValue === 'all' || cardGame === filterValue) {
+                        card.classList.remove('filter-hidden');
+                        card.classList.add('filter-show');
+                    } else {
+                        card.classList.remove('filter-show');
+                        card.classList.add('filter-hidden');
+                    }
+                });
+            });
+        });
+    }
+
 });
+
