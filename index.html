@@ -252,6 +252,22 @@
                         </div>
                         <h3>Reverse Eng. & Modding</h3>
                         <p class="skill-desc">Decompile game Unity/C#, phân tích IL bytecode và dùng thư viện Harmony để patch logic game tại runtime mà không cần mã nguồn gốc.</p>
+                        
+                        <div class="harmony-code-window">
+                            <div class="code-window-header">
+                                <div class="window-dots">
+                                    <span class="dot dot-red"></span>
+                                    <span class="dot dot-yellow"></span>
+                                    <span class="dot dot-green"></span>
+                                </div>
+                                <span class="window-title">Patch_BiggerCoinBag.cs</span>
+                            </div>
+                            <pre class="code-window-body"><code><span class="c-attr">[HarmonyPatch(typeof(CoinBag), nameof(CoinBag.maxCapacity))]</span>
+<span class="c-kw">class</span> <span class="c-type">Patch_BiggerCoinBag</span> {
+    <span class="c-kw">static void</span> <span class="c-fn">Postfix</span>(<span class="c-kw">ref int</span> __result) =&gt; __result *= <span class="c-num">2</span>;
+}</code></pre>
+                        </div>
+
                         <div class="bento-tags">
                             <span class="bento-tag">Unity/C#</span>
                             <span class="bento-tag">Harmony</span>

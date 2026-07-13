@@ -565,30 +565,42 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- Nexus Mods Filter Tabs Logic ---
+    // --- Nexus Mods Filter Tabs Logic (Hardware-Accelerated View Transitions) ---
     const tabBtns = document.querySelectorAll('.tab-btn');
     const modCards = document.querySelectorAll('.mod-card-v2');
 
     if (tabBtns.length > 0 && modCards.length > 0) {
+        // Assign unique view-transition-name for native morphing
+        modCards.forEach((card, idx) => {
+            card.style.viewTransitionName = `mod-card-${idx}`;
+        });
+
         tabBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                // 1. Set active tab style
                 tabBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
 
-                // 2. Filter mod cards
                 const filterValue = btn.getAttribute('data-filter');
 
-                modCards.forEach(card => {
-                    const cardGame = card.getAttribute('data-game');
-                    if (filterValue === 'all' || cardGame === filterValue) {
-                        card.classList.remove('filter-hidden');
-                        card.classList.add('filter-show');
-                    } else {
-                        card.classList.remove('filter-show');
-                        card.classList.add('filter-hidden');
-                    }
-                });
+                const applyFilter = () => {
+                    modCards.forEach(card => {
+                        const cardGame = card.getAttribute('data-game');
+                        if (filterValue === 'all' || cardGame === filterValue) {
+                            card.classList.remove('filter-hidden');
+                            card.classList.add('filter-show');
+                        } else {
+                            card.classList.remove('filter-show');
+                            card.classList.add('filter-hidden');
+                        }
+                    });
+                };
+
+                // Use View Transitions API if supported, otherwise instant clean fallback
+                if (!document.startViewTransition) {
+                    applyFilter();
+                } else {
+                    document.startViewTransition(() => applyFilter());
+                }
             });
         });
     }

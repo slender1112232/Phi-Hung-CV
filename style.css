@@ -1886,6 +1886,63 @@ h4,
     color: var(--text-secondary);
 }
 
+/* Harmony C# IDE Window Snippet */
+.harmony-code-window {
+    background: #090e17;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0.8rem 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.code-window-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.45rem 0.85rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.window-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.dot-red { background: #ff5f56; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+.window-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+}
+
+.code-window-body {
+    padding: 0.85rem;
+    margin: 0;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    line-height: 1.55;
+    color: #e2e8f0;
+}
+
+.c-attr { color: #a78bfa; }
+.c-kw { color: var(--neon-blue); font-weight: 600; }
+.c-type { color: #34d399; }
+.c-fn { color: #facc15; }
+.c-num { color: #f472b6; }
+
 .bento-tags {
     display: flex;
     flex-wrap: wrap;
