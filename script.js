@@ -525,7 +525,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         const responses = {
-            ai: "Phi Hùng có kinh nghiệm tích hợp API các mô hình như Gemini, DeepSeek, Groq. Anh ấy tối ưu prompt tiết kiệm chi phí, xây dựng vector pipeline cho RAG và orchestrate các AI Agent tự động hóa công việc.",
+            ai: "Phi Hùng thiết kế kiến trúc Production AI Systems: điều phối Dynamic Model Routing giữa Groq Llama sub-second và DeepSeek-R1, ép buộc JSON Schema qua Tool Calling và Semantic Cache giảm 60% chi phí API & độ trễ.",
             projects: "Dự án nổi bật nhất của Phi Hùng là SOUNDSCAPE - nền tảng nghe nhạc trực tuyến chạy trên React với custom Audio Context API, và ERLC Auto-Rob Tool - phần mềm tự động hóa minigame viết bằng .NET 9 C#.",
             modding: "Phi Hùng là một game modder tích cực trên Nexus Mods với 9+ bản mod đã xuất bản. Anh ấy có kỹ năng dịch ngược (Reverse Engineering) game, decompile code bằng dnSpy/ILSpy và runtime patching bằng Harmony library.",
             contact: "Bạn có thể liên hệ Phi Hùng qua Facebook Messenger hoặc gửi Email trực tiếp bằng cách click Reveal ở phần Contact. Email của anh ấy là: konan111223@gmail.com."
