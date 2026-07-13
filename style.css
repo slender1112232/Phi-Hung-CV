@@ -2353,7 +2353,7 @@ h4,
     .skills-grid,
     .skills-grid-4,
     .projects-grid-sm,
-    .mods-columns-container {
+    .mods-grid {
         grid-template-columns: 1fr;
     }
 
