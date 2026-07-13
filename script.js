@@ -502,68 +502,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- AI Chatbot Panel Logic ---
-    const chatbotWidget = document.getElementById('chatbot-widget');
-    const chatbotToggle = document.getElementById('chatbot-toggle');
-    const chatbotPanel = document.getElementById('chatbot-panel');
-    const chatbotBody = document.getElementById('chatbot-body');
-    const optionBtns = document.querySelectorAll('.chat-option-btn');
-
-    if (chatbotToggle && chatbotWidget && chatbotBody) {
-        chatbotToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            chatbotWidget.classList.toggle('active');
-        });
-
-        chatbotPanel.addEventListener('click', (e) => {
-            e.stopPropagation();
-        });
-
-        // Close when clicking outside
-        document.addEventListener('click', () => {
-            chatbotWidget.classList.remove('active');
-        });
-
-        const responses = {
-            ai: "Phi Hùng thiết kế kiến trúc Production AI Systems: điều phối Dynamic Model Routing giữa Groq Llama sub-second và DeepSeek-R1, ép buộc JSON Schema qua Tool Calling và Semantic Cache giảm 60% chi phí API & độ trễ.",
-            projects: "Dự án nổi bật nhất của Phi Hùng là SOUNDSCAPE - nền tảng nghe nhạc trực tuyến chạy trên React với custom Audio Context API, và ERLC Auto-Rob Tool - phần mềm tự động hóa minigame viết bằng .NET 9 C#.",
-            modding: "Phi Hùng là một game modder tích cực trên Nexus Mods với 9+ bản mod đã xuất bản. Anh ấy có kỹ năng dịch ngược (Reverse Engineering) game, decompile code bằng dnSpy/ILSpy và runtime patching bằng Harmony library.",
-            contact: "Bạn có thể liên hệ Phi Hùng qua Facebook Messenger hoặc gửi Email trực tiếp bằng cách click Reveal ở phần Contact. Email của anh ấy là: konan111223@gmail.com."
-        };
-
-        optionBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const query = btn.getAttribute('data-query');
-                const text = btn.innerText;
-
-                // 1. Add user message
-                const userMsg = document.createElement('div');
-                userMsg.className = 'chat-message user-msg';
-                userMsg.innerText = text;
-                chatbotBody.appendChild(userMsg);
-                chatbotBody.scrollTop = chatbotBody.scrollHeight;
-
-                // 2. Simulate typing
-                const typingMsg = document.createElement('div');
-                typingMsg.className = 'chat-message bot-msg typing';
-                typingMsg.innerText = "...";
-                chatbotBody.appendChild(typingMsg);
-                chatbotBody.scrollTop = chatbotBody.scrollHeight;
-
-                setTimeout(() => {
-                    // Remove typing placeholder
-                    typingMsg.remove();
-
-                    // Add bot message
-                    const botMsg = document.createElement('div');
-                    botMsg.className = 'chat-message bot-msg';
-                    botMsg.innerText = responses[query] || "Xin lỗi, tôi chưa có dữ liệu cho câu hỏi này.";
-                    chatbotBody.appendChild(botMsg);
-                    chatbotBody.scrollTop = chatbotBody.scrollHeight;
-                }, 600);
-            });
-        });
-    }
 
     // --- Nexus Mods Filter Tabs Logic (Hardware-Accelerated View Transitions) ---
     const tabBtns = document.querySelectorAll('.tab-btn');
