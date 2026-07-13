@@ -2526,8 +2526,25 @@ h4,
         font-size: 0.9rem;
     }
 
+    .section-title {
+        font-size: 1.65rem;
+    }
+
+    .nexus-tabs {
+        gap: 0.45rem;
+    }
+
+    .tab-btn {
+        padding: 0.45rem 0.8rem;
+        font-size: 0.78rem;
+    }
+
     .glass-panel {
-        padding: 1.2rem;
+        padding: 1.1rem;
+    }
+
+    .harmony-code-window .code-window-body {
+        font-size: 0.72rem;
     }
 }
 
