@@ -4,23 +4,23 @@
 ====================================
 */
 :root {
-    --bg-color: #121212;
-    /* Tech Dark */
-    --bg-surface: rgba(24, 24, 27, 0.8);
-    --bg-glass: rgba(18, 18, 18, 0.7);
+    --bg-color: #0b0f17;
+    /* 2026 Obsidian Dark Tech */
+    --bg-surface: rgba(18, 24, 34, 0.82);
+    --bg-glass: rgba(13, 18, 27, 0.75);
 
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --text-primary: #ededed;
+    --text-secondary: #8c96ab;
+    --text-muted: #5e687e;
 
     --neon-blue: #3b82f6;
     /* Tech Blue */
-    --neon-blue-glow: rgba(59, 130, 246, 0.3);
+    --neon-blue-glow: rgba(59, 130, 246, 0.12);
 
-    --metallic-silver: #9ca3af;
+    --metallic-silver: #a1a1aa;
 
-    --border-glass: rgba(255, 255, 255, 0.08);
-    --border-hover: rgba(59, 130, 246, 0.5);
+    --border-glass: rgba(255, 255, 255, 0.075);
+    --border-hover: rgba(255, 255, 255, 0.18);
 
     --font-main: 'Outfit', sans-serif;
     --font-heading: 'Be Vietnam Pro', sans-serif;
@@ -169,18 +169,18 @@ h4,
 /* UI Components */
 .glass-panel {
     background: var(--bg-glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--border-glass);
-    border-radius: 16px;
-    padding: 2rem;
+    border-radius: 14px;
+    padding: 2.2rem;
     transition: var(--transition);
 }
 
 .hover-glow:hover {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
     border-color: var(--border-hover);
-    box-shadow: 0 10px 30px -10px var(--neon-blue-glow);
+    box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65);
 }
 
 .btn,
@@ -822,8 +822,8 @@ h4,
 }
 
 .showcase-card:hover {
-    border-color: var(--neon-blue);
-    box-shadow: 0 10px 40px -10px var(--neon-blue-glow);
+    border-color: var(--border-hover);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
 }
 
 .showcase-reverse {
@@ -1038,10 +1038,17 @@ h4,
     flex-direction: column;
     padding: 1.25rem;
     border-radius: 14px;
-    background: rgba(15, 23, 42, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(13, 18, 27, 0.45);
+    border: 1px solid var(--border-glass);
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     height: 100%;
+}
+
+.mod-card-v2:hover {
+    border-color: var(--border-hover);
+    background: rgba(18, 24, 36, 0.65);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65);
 }
 
 .mod-card-image {
@@ -1835,16 +1842,17 @@ h4,
     gap: 1.2rem;
     position: relative;
     overflow: hidden;
-    border-radius: 16px;
-    background: rgba(15, 23, 42, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: rgba(13, 18, 27, 0.45);
+    border: 1px solid var(--border-glass);
     transition: var(--transition);
 }
 
 .bento-card:hover {
-    border-color: rgba(59, 130, 246, 0.4);
-    background: rgba(15, 23, 42, 0.55);
+    border-color: var(--border-hover);
+    background: rgba(18, 24, 36, 0.65);
     transform: translateY(-3px);
+    box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65);
 }
 
 .bento-span-2 {
