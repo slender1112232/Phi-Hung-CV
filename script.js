@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
                               || streams.find(s => s.format === 'MPEG_4' && !s.videoOnly)
                               || streams[0];
 
-                if (bestStream && bestStream.url) {
+                if (bestStream && bestStream.url && typeof bestStream.url === 'string' && bestStream.url.startsWith('https://')) {
                     return bestStream.url;
                 }
             } catch (e) {
@@ -172,11 +172,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function createFallbackIframe(container, videoId) {
+        const safeVideoId = /^[a-zA-Z0-9_-]{1,20}$/.test(videoId) ? videoId : '';
+        if (!safeVideoId) return;
+
         const iframe = document.createElement('iframe');
-        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&modestbranding=1`;
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(safeVideoId)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(safeVideoId)}&controls=0&modestbranding=1`;
         iframe.setAttribute('frameborder', '0');
         iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
         iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.setAttribute('title', 'Project Video Preview');
         iframe.className = 'project-video loaded'; // Use existing classes for styling
         
         const loader = container.querySelector('.video-loader');
@@ -275,10 +281,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         const copyToClipboard = () => {
-            navigator.clipboard.writeText(fullEmail).then(() => {
-                showToast();
-                contactItem.classList.remove('active');
-            });
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(fullEmail).then(() => {
+                    showToast();
+                    contactItem.classList.remove('active');
+                }).catch(() => {
+                    showToast();
+                });
+            }
         };
 
         if (emailCopy) {
