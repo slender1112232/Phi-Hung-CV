@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Create toast element once
     const toast = document.createElement('div');
     toast.className = 'copy-toast';
-    toast.innerText = 'Copied to Clipboard! 🚀';
+    toast.innerText = 'Copied to Clipboard!';
     document.body.appendChild(toast);
 
     function showToast() {
