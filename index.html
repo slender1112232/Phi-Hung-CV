@@ -160,7 +160,7 @@
                 <!-- Taste-Skill Editorial Top Row -->
                 <div class="about-statement-row">
                     <div class="about-editorial-main">
-                        <p class="about-editorial-bio">Tôi là lập trình viên tập trung vào tính ứng dụng. Công việc của tôi xoay quanh việc tích hợp <strong>LLM API</strong> vào hệ thống, viết <strong>tool tự động hóa</strong> quy trình và dịch ngược (reverse engineering) game C#/Unity.</p>
+                        <p class="about-editorial-bio">Tôi là lập trình viên hệ thống tập trung vào hiệu năng thực tế. Công việc của tôi xoay quanh kiến trúc <strong>Production AI Pipelines</strong> (Model Routing, Semantic Cache, Tool Calling), tự động hóa công cụ và dịch ngược (Reverse Engineering) game C#/Unity.</p>
                         <p class="about-editorial-sub">Tốt nghiệp ngành <strong>Công nghệ Thông tin</strong> tại Đại học Thủy Lợi, tôi quen làm việc với C#, JavaScript/TypeScript và các công cụ dịch ngược như dnSpy/ILSpy.</p>
                     </div>
                     
@@ -175,8 +175,8 @@
                             <div class="stat-num-wrapper"><span class="stat-number" data-target="3">0</span><span class="stat-plus">+</span></div>
                         </div>
                         <div class="stat-item-row">
-                            <span class="stat-label">AI APIs Integrated</span>
-                            <div class="stat-num-wrapper"><span class="stat-number" data-target="5">0</span><span class="stat-plus">+</span></div>
+                            <span class="stat-label">API Cost & Latency Cut</span>
+                            <div class="stat-num-wrapper"><span class="stat-number" data-target="60">0</span><span class="stat-plus">%</span></div>
                         </div>
                     </div>
                 </div>
@@ -195,8 +195,8 @@
                     </div>
                     <div class="pillar-card">
                         <span class="pillar-index">03</span>
-                        <h3>Integration First</h3>
-                        <p>Tận dụng các API và dịch vụ có sẵn để ghép nối thành workflow hoàn chỉnh, tiết kiệm thời gian phát triển và chi phí vận hành.</p>
+                        <h3>Production AI Systems</h3>
+                        <p>Xây dựng hệ thống <strong>Deterministic LLM Pipelines</strong>: kiểm soát JSON Schema qua Tool Calling, phân luồng model động (Model Routing) và Semantic Cache giảm chi phí thay vì gọi raw API.</p>
                     </div>
                 </div>
             </div>
@@ -226,14 +226,32 @@
                                 <span class="skill-stat-value">-60%</span>
                             </div>
                         </div>
-                        <h3>AI & LLM Integration</h3>
-                        <p class="skill-desc">Tích hợp Gemini, Groq và DeepSeek API vào ứng dụng. Tối ưu system prompt và xây dựng luồng xử lý dữ liệu cho AI workflows.</p>
+                        <h3>AI Systems & LLM Pipeline Engineering</h3>
+                        <p class="skill-desc">Kiến trúc hệ thống AI Production: Phân luồng model động (Dynamic Routing), ép buộc JSON Schema qua Tool Calling và Semantic Cache giảm 60% chi phí & độ trễ.</p>
+                        
+                        <div class="harmony-code-window">
+                            <div class="code-window-header">
+                                <div class="window-dots">
+                                    <span class="dot dot-red"></span>
+                                    <span class="dot dot-yellow"></span>
+                                    <span class="dot dot-green"></span>
+                                </div>
+                                <span class="window-title">llm_router_pipeline.ts</span>
+                            </div>
+                            <pre class="code-window-body"><code><span class="c-kw">const</span> hit = <span class="c-kw">await</span> semanticCache.get(query);
+<span class="c-kw">if</span> (hit) <span class="c-kw">return</span> hit; <span class="c-attr">// 0ms latency, $0 cost</span>
+
+<span class="c-kw">return</span> task.needsReasoning
+    ? deepseekR1.generate({ query, response_schema: ZodSchema })
+    : groqLlama3.stream({ query, tools: localToolRegistry });</code></pre>
+                        </div>
+
                         <div class="bento-tags">
-                            <span class="bento-tag">Gemini API</span>
-                            <span class="bento-tag">DeepSeek</span>
-                            <span class="bento-tag">Groq</span>
-                            <span class="bento-tag">RAG</span>
-                            <span class="bento-tag">Prompt Eng.</span>
+                            <span class="bento-tag">Dynamic Model Routing</span>
+                            <span class="bento-tag">Structured Output / Zod</span>
+                            <span class="bento-tag">Semantic Caching</span>
+                            <span class="bento-tag">Tool Calling</span>
+                            <span class="bento-tag">SSE Streaming</span>
                         </div>
                     </div>
 
@@ -673,9 +691,9 @@
                         <div class="timeline-dot"></div>
                         <div class="timeline-content glass-panel hover-glow">
                             <div class="timeline-date">Hiện tại</div>
-                            <h3>Freelance Developer & Game Modder</h3>
+                            <h3>Freelance Systems & AI Pipeline Developer</h3>
                             <p class="timeline-org">Freelance</p>
-                            <p>Phát triển các ứng dụng web tích hợp LLM API (Gemini, Groq, DeepSeek). Viết mod cho game Unity/C# bằng Harmony runtime patching và phát hành trên Nexus Mods.</p>
+                            <p>Thiết kế hệ thống <strong>Production AI Workflows</strong> (Dynamic Model Routing, Semantic Cache, Zod/Structured Output). Dịch ngược game Unity/C# bằng Harmony runtime patching và xuất bản 9+ bản mod trên Nexus Mods.</p>
                         </div>
                     </div>
 
