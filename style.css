@@ -22,7 +22,7 @@
     --border-glass: rgba(255, 255, 255, 0.08);
     --border-hover: rgba(59, 130, 246, 0.5);
 
-    --font-main: 'Inter', sans-serif;
+    --font-main: 'Outfit', sans-serif;
     --font-heading: 'Be Vietnam Pro', sans-serif;
     --font-mono: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace;
 
@@ -60,24 +60,23 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    width: 0%;
+    width: 100%;
     height: 3px;
     background: linear-gradient(to right, var(--neon-blue), #fff);
     z-index: 9999;
     box-shadow: 0 0 10px var(--neon-blue-glow);
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: scrollProgressAnim linear;
+    animation-timeline: scroll();
 }
 
-.mouse-follower {
-    position: fixed;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 1;
-    transform: translate(-50%, -50%);
-    transition: width 0.3s, height 0.3s;
+@keyframes scrollProgressAnim {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
 }
+
+/* Mouse follower removed - accessibility-hostile, perf-hostile */
 
 .grid-background {
     position: fixed;
@@ -331,7 +330,7 @@ h4,
 
 /* Hero Section */
 .hero {
-    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     padding-top: 5rem;
@@ -632,20 +631,22 @@ h4,
 .path-h { width: 140px; top: 15%; left: -160px; }
 .path-v { width: 1px; height: 140px; bottom: -160px; right: 15%; background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1), transparent); }
 
-/* Vertical Tag Decoration (Silver) */
-.vertical-tag {
+/* Vertical tag removed - decoration strip banned */
+
+/* Hero Location Tag */
+.hero-location-tag {
     position: absolute;
-    right: -70px;
-    top: 50%;
-    transform: translateY(-50%) rotate(90deg) translateZ(40px);
-    font-family: 'Inter', sans-serif;
-    font-size: 0.55rem;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.3);
-    letter-spacing: 7px;
-    white-space: nowrap;
+    bottom: -28px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.35);
+    font-family: var(--font-mono);
+    letter-spacing: 1px;
     pointer-events: none;
-    text-transform: uppercase;
+    white-space: nowrap;
 }
 
 /* Bokeh Particles */
@@ -1866,26 +1867,43 @@ h4,
     color: #fff;
 }
 
-.skill-progress-bar {
-    width: 100%;
-    height: 5px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 3px;
-    overflow: hidden;
-}
-
 .skill-desc {
     font-size: 0.88rem;
     line-height: 1.6;
     color: var(--text-secondary);
 }
 
-.skill-highlight {
+/* Full-width vertical showcase card (for Automation section) */
+.showcase-card.showcase-full {
+    grid-template-columns: 1fr;
+}
+
+.showcase-card.showcase-full .showcase-video {
+    width: 100%;
+    max-height: 420px;
+}
+
+.skill-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-top: auto;
-    font-size: 0.8rem;
-    color: #fff;
     padding-top: 0.8rem;
     border-top: 1px solid rgba(255, 255, 255, 0.04);
+    font-size: 0.78rem;
+}
+
+.skill-stat-label {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.skill-stat-value {
+    color: var(--neon-blue);
+    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
 }
 
 /* Project Highlights Badge */

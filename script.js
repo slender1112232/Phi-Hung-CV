@@ -1,36 +1,19 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- Decoration Elements ---
-    const mouseFollower = document.querySelector('.mouse-follower');
-    const scrollProgress = document.querySelector('.scroll-progress');
+    // Scroll Progress - handled via CSS scroll-driven animation on .scroll-progress
+    // (animation-timeline: scroll() in style.css)
 
-    // Cursor Follower Logic
-    document.addEventListener('mousemove', (e) => {
-        if (mouseFollower) {
-            mouseFollower.style.left = e.clientX + 'px';
-            mouseFollower.style.top = e.clientY + 'px';
-        }
-    });
-
-    // Scroll Progress Logic
-    window.addEventListener('scroll', () => {
-        if (scrollProgress) {
-            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (window.scrollY / windowHeight) * 100;
-            scrollProgress.style.width = scrolled + '%';
-        }
-    });
     
-    // --- Navbar Scroll Effect ---
+    // --- Navbar Scroll Effect via IntersectionObserver ---
     const navbar = document.querySelector('.navbar');
-    
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
+    const heroSentinel = document.getElementById('hero');
+    if (navbar && heroSentinel) {
+        const navObserver = new IntersectionObserver(
+            ([entry]) => navbar.classList.toggle('scrolled', !entry.isIntersecting),
+            { threshold: 0, rootMargin: '-60px 0px 0px 0px' }
+        );
+        navObserver.observe(heroSentinel);
+    }
 
     // --- Mobile Menu Toggle (Basic) ---
     // If you want a full mobile menu, you'd add a dropdown. Here we just setup the button.
@@ -129,30 +112,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const hiddenElements = document.querySelectorAll('.hidden');
     hiddenElements.forEach((el) => observer.observe(el));
 
-    // Active link highlighting on scroll
+    // Active link highlighting via IntersectionObserver
     const sections = document.querySelectorAll('section');
     const navItems = document.querySelectorAll('.nav-links a');
 
-    window.addEventListener('scroll', () => {
-        let current = '';
-        const scrollY = window.scrollY;
-
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            // Add offset for header
-            if (scrollY >= (sectionTop - 150)) {
-                current = section.getAttribute('id');
+    const activeSectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navItems.forEach(a => {
+                    a.classList.remove('active');
+                    if (a.getAttribute('href') === `#${id}`) {
+                        a.classList.add('active');
+                    }
+                });
             }
         });
+    }, { threshold: 0.3, rootMargin: '-80px 0px 0px 0px' });
 
-        navItems.forEach(a => {
-            a.classList.remove('active');
-            if (a.getAttribute('href') === `#${current}`) {
-                a.classList.add('active');
-            }
-        });
-    });
+    sections.forEach(section => activeSectionObserver.observe(section));
 
     // --- Piped Video Logic (Tech from Soundscape) ---
     const PIPED_API_INSTANCES = [
@@ -479,40 +457,48 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     animateCounters();
 
-    // --- Timeline Scroll Progress Bar ---
+    // --- Timeline Scroll Progress Bar via IntersectionObserver ---
     const timeline = document.querySelector('.timeline');
     const timelineProgressFill = document.querySelector('.timeline-progress-fill');
-    
+
     if (timeline && timelineProgressFill) {
-        window.addEventListener('scroll', () => {
-            const rect = timeline.getBoundingClientRect();
-            const windowHeight = window.innerHeight;
-            const triggerPoint = windowHeight * 0.7; // Fill progress when elements are in view
-            const timelineHeight = rect.height;
-            const scrolledDistance = triggerPoint - rect.top;
-            
-            let percent = (scrolledDistance / timelineHeight) * 100;
-            percent = Math.max(0, Math.min(percent, 100));
+        // Observe timeline items to drive fill progressively
+        const timelineItems = timeline.querySelectorAll('.timeline-item');
+        const totalItems = timelineItems.length;
+
+        const timelineItemObserver = new IntersectionObserver((entries) => {
+            let visibleCount = 0;
+            timelineItems.forEach(item => {
+                if (item.classList.contains('tl-seen')) visibleCount++;
+            });
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('tl-seen')) {
+                    entry.target.classList.add('tl-seen');
+                    visibleCount++;
+                }
+            });
+            const percent = Math.min((visibleCount / totalItems) * 100, 100);
             timelineProgressFill.style.height = percent + '%';
-        });
+        }, { threshold: 0.4 });
+
+        timelineItems.forEach(item => timelineItemObserver.observe(item));
     }
 
-    // --- Back To Top Button ---
+    // --- Back To Top Button via IntersectionObserver ---
     const backToTopBtn = document.getElementById('back-to-top');
     if (backToTopBtn) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 400) {
-                backToTopBtn.classList.add('show');
-            } else {
-                backToTopBtn.classList.remove('show');
-            }
-        });
-        
+        // Watch hero section - show button when hero leaves view
+        const heroSection = document.getElementById('hero');
+        if (heroSection) {
+            const backTopObserver = new IntersectionObserver(
+                ([entry]) => backToTopBtn.classList.toggle('show', !entry.isIntersecting),
+                { threshold: 0 }
+            );
+            backTopObserver.observe(heroSection);
+        }
+
         backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
