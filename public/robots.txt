@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phihung.vercel.app/sitemap.xml
